@@ -4,26 +4,46 @@
 
 An independent glassblowing game by Jérémie Thircuir, inspired by the work of Zhao Jinya (赵瑾雅).
 
-Choose one of eight works or start with a blank sheet. Draw one side of a form, set its colours, and see how the glass changes when another element sits beside it. A Bell or Veil surrounds the entire composition. Lift it to compare the light inside.
+## A study in light
 
-Choose **View in glass**. Drag across the sculpture to turn it through 360°, or drag vertically to tilt it. **Spin** keeps it moving until you pause or touch the work. **Front** restores the starting angle. **Expand** hides the editing tools, and **Adjust** brings them back. Choose **Move**, **Frost** or **Polish** to work on a piece, then **Rotate** to inspect it. Save captures the current angle. The models and their reverse views are interpretations.
+In *Blurred Flower Shadow*, how much of the green rim can you see through pink? Choose **Polish a Bell**. Lift the Bell to see what sits inside. Lower it, drag to choose an angle and select **Polish here**. Rub one spot. Lifting your finger ends the stroke. Hold **Hold for before** to see the untouched surface from the same angle.
 
-At the furnace, hold **Turn** or use the arrow keys. Gather and round by turning alone. At the bench, hold **Air** or Space to start the bubble. Lay coloured grains on the steel. During shaping, move the mouse or hold Turn as you blow. Reheat with G and marver with M. Frost the wall and polish a small opening. Turn the sculpture to see what the opening reveals.
+Keep A and try B on fresh frost. Drag either version to turn both under the same light. Or choose **Blow Bell** to make a new outer wall for the same inner forms.
 
-Select **中** for Simplified Chinese. The game needs WebGL 2 and works best on a desktop with graphics acceleration. To play offline, download `index.html` and open it in a browser. Save exports a PNG. Sketches last for the current session.
+## Sketch and blow
+
+Choose one of eight works or use **Free composer**. Draw one side or a closed outline. Give each element its own colours. Bells and Veils enclose the group.
+
+Choose **View in glass**. Drag to rotate or tilt. **Spin** turns the work, **Front** restores the starting view and **Adjust** shows the tools on a phone. Select a part to move, frost or polish. On a Bell enclosing other elements, **Crown** raises the top while the pink transition stays at the same height. **Space** adjusts the gap around the group.
+
+At the furnace, gather and round by turning alone. Hold **Turn**, drag or use the arrow keys. At the bench, hold **Air** or the space bar for the first bubble. Spread coloured grains, pick them up and fuse the colour. During shaping, move the mouse or hold **Turn**. Hold G to reheat or M to work on the steel. Roll back and forth or hold **Turn** for assisted rolling. Use **Frost** and **Polish** to finish the surface.
+
+## Save a study
+
+Open **Study** on the sketch or in the glass view. Keep A before changing the composition. Compare the two versions, add a note and choose **Save study**. Reopen the .json file through **Open study** in the gallery. It keeps the glass, surface marks, viewing angle and notes. **Save image** exports a PNG.
+
+Download your study before closing or refreshing the page. Files stay on your device. Each file can hold two versions of up to 32 elements each, within a total of 32 MiB. Undo history and a hot shop session in progress are temporary.
+
+Select **中** for Simplified Chinese. The game needs WebGL 2 and works best on a desktop with graphics acceleration. To play offline, download `index.html` and open it in a browser.
 
 ## 余温
 
-一款由 Jérémie Thircuir 创作的独立玻璃吹制游戏，灵感来自赵瑾雅的玻璃作品。
+一款由 Jérémie Thircuir 创作的独立玻璃吹制游戏，灵感来自赵瑾雅的作品。
 
-从作品廊选择一件作品，或从白纸开始。画出每个构件的轮廓，为底部和顶部配色。取料和滚圆时只需转动吹管，到工作凳再吹出初泡。钟罩和薄幕始终罩在整件作品外面。试着在雾面上抛亮一小块，再换个角度看看。
+在《花影》中，隔着粉色能看见多少绿色？选择“抛光钟罩”。提起钟罩，看看里面有什么。放下钟罩，拖动选择角度，点“在这里抛光”。在一处来回擦，松手即完成这一笔。按住“按住看原样”，可从同一角度查看抛光前的效果。
 
-选择“玻璃预览”，左右拖动可旋转一周，上下拖动可俯仰。点击“自动转动”或“暂停”。“正面”恢复初始视角。“放大”可隐藏工具，“调整”可重新显示。选“移动”“喷砂”或“抛光”加工构件，再选“旋转”查看。保存图片会保留当前视角。模型和背面造型均为游戏中的想象。
+保留 A，换一件雾面钟罩再试一次。拖动任一习作，两件作品就会在同一束光下同步转动。也可选择“吹制钟罩”，为内部构件重新制作外罩。
 
-点击右上角的“中”切换至简体中文。建议使用支持 WebGL 2 的电脑浏览器。可保存作品图片，刷新或关闭页面后草图不保留。
+从作品廊选择一件作品，或点“自由创作”。画出侧边或闭合轮廓，分别为各个构件配色。钟罩和薄幕始终罩在整件作品外面。点“玻璃预览”，左右拖动可旋转，上下拖动可俯仰。在手机上点“调整”显示工具。改变“罩顶”高度时，粉色渐变的位置保持不变。
+
+取料和滚圆时只需转动吹管，到工作凳再吹出初泡。撒上色粒，滚动蘸色，加热熔合。按住 G 回热，按住 M 在钢板上左右滚料，也可按住“转动”辅助滚料。最后用喷砂和抛光改变表面。
+
+在草图或玻璃预览中打开“习作”，保留 A 后再改动构件。对照 A 和 B，写下笔记，点“保存习作”。从作品廊选择“打开习作”，载入下载的 .json 文件即可继续编辑。“保存图片”导出 PNG。文件保存在本机，刷新或关闭网页前请先下载习作。每个文件最多保存两个版本，每个版本最多 32 个构件，文件总大小不超过 32 MiB。撤销记录和吹制中的进度不保存。
+
+建议使用支持 WebGL 2 并开启硬件加速的电脑浏览器。下载 `index.html` 后即可离线游玩。
 
 ## Credits
 
-Game and creative direction by Jérémie Thircuir. Artworks by Zhao Jinya. The eight gallery photographs appear with permission for this game and remain subject to their respective rights. The drawings, fictional maker, workshop, assembly and simulated glass behaviour are interpretations for play.
+Game and creative direction by Jérémie Thircuir. Artworks by Zhao Jinya. The eight gallery photographs appear with permission for this game and remain subject to their respective rights. The drawings, reverse views, fictional maker, studio, timing, forming sequence and optics are interpretations for play.
 
 The standalone file includes Three.js r180, © 2010–2025 three.js authors, with the MIT licence embedded. The workshop sounds are synthesised locally.
