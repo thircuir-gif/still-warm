@@ -592,6 +592,8 @@ h2{font:normal clamp(39px,6.2vh,71px)/1.13 var(--book);letter-spacing:-.039em;ma
 }
 
 /* A full-height study, with the work itself as the rotation control. */
+#buttons :is(#turn,#brush){min-width:44px}
+#studio :is(#turn,#brush,#studySpin)[aria-pressed=true]{background:var(--ink);color:white;border-color:transparent}
 #sight{position:absolute;right:var(--margin);top:18%;display:flex;flex-direction:column;align-items:end;gap:7px}
 #sight button{height:34px;padding:0 13px;font-size:13px;gap:6px}
 #sight svg{width:16px;height:16px}
@@ -891,9 +893,12 @@ body.exercise header{justify-content:flex-end}
 #essay{position:absolute;inset:0;pointer-events:none}
 #studyNav{position:absolute;top:calc(24px + env(safe-area-inset-top));left:var(--margin)}
 #studyNav button{height:42px;font-size:14px;padding:0 17px}
-#prior{position:absolute;left:50%;transform:translateX(-50%);top:calc(24px + env(safe-area-inset-top));height:38px;font-size:14px}
-@media(max-width:900px){#prior{top:calc(58px + env(safe-area-inset-top));height:32px;padding:0 12px;font-size:13px}}
-@media(max-height:540px){#prior{top:10px;font-size:12px}}
+#studyTurn{position:absolute;display:flex;gap:6px;left:50%;transform:translateX(-50%);top:calc(24px + env(safe-area-inset-top))}
+#studyTurn button{height:42px;font-size:14px;padding:0 16px}
+@media(max-width:960px){#studyTurn{top:calc(69px + env(safe-area-inset-top))}#studyTurn button{height:34px;padding:0 12px;font-size:13px}}
+@media(max-width:820px){#studyTurn{top:calc(58px + env(safe-area-inset-top))}}
+@media(max-height:540px){#studyTurn{top:10px}#studyTurn button{height:32px;font-size:12px}}
+@media(max-height:540px) and (max-width:640px){#studyTurn{top:46px}}
 #pairNames{position:absolute;inset:calc(69px + env(safe-area-inset-top)) 0 auto;display:grid;grid-template-columns:1fr 1fr;text-align:center;font:italic 23px var(--book);color:#665650}
 #promptShelf{position:absolute;left:var(--margin);right:var(--margin);bottom:calc(4.1vh + env(safe-area-inset-bottom));display:flex;align-items:end;justify-content:space-between;gap:12px 34px}
 #promptShelf>div:first-child{min-width:0;max-width:630px}
@@ -1045,11 +1050,11 @@ body.exercise header{justify-content:flex-end}
  </div>
  <div id="buttons">
  <button id="skip"></button><button id="layer"></button><button id="studies"></button><button id="sweep"></button><button id="sprinkle" data-hold="pour"></button>
- <button id="turn" data-hold="turn"><svg viewBox="0 0 24 24"><path d="m16 4 4 4-4 4m4-4H7a4 4 0 1 0 0 8h10m-3-3 3 3-3 3"/></svg><span></span></button>
+ <button id="turn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m16 4 4 4-4 4m4-4H7a4 4 0 1 0 0 8h10m-3-3 3 3-3 3"/></svg><span></span></button>
  <button id="roll" data-hold="marver"><span></span></button>
  <button id="heat" data-hold="reheat"><span></span></button>
  <button id="air" data-hold="air"><svg viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3"/></svg><span></span></button>
- <button id="brush" data-hold="brush"><span></span></button>
+ <button id="brush" aria-pressed="false"><span></span></button>
  <button id="compare"><span></span></button>
  <button id="photo"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button>
  <button id="next" class="accent"><span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
@@ -1114,7 +1119,10 @@ body.exercise header{justify-content:flex-end}
   <button id="exitLight"></button>
   <button id="studyFile"></button>
  </div>
- <button id="prior" hidden></button>
+ <div id="studyTurn">
+  <button id="studySpin" aria-pressed="false" hidden></button>
+  <button id="prior" hidden></button>
+ </div>
  <div id="pairNames" hidden><span id="nameA">A</span><span id="nameB">B</span></div>
  <div id="promptShelf">
   <div><div id="askStep" class="eyebrow"></div>
@@ -78752,6 +78760,13 @@ globalThis.Shop = (() => {
       this.ready = this.size >= Shop.FINISH;
     }
 
+    // Between stations keep the angular motion, but don't count work
+    // before contact with the furnace, the block or the frit.
+    carry(dt, input) {
+      const rate = this.stage === 'case' ? .45 : this.stage === 'spread' ? .32 : input.turn;
+      this._turn(dt, Math.max(-2, Math.min(2, rate || 0)), 0, 0);
+    }
+
     step(dt, input = {}) {
       if (!Number.isFinite(dt) || dt < 0) return;
       const turn = Math.max(-2, Math.min(2, input.turn || 0));
@@ -83397,6 +83412,15 @@ let position=.27,go=false,walk=0,auto=false,clock=0,board='';
 const names=['gather','block','bubble','spread','colour','case','shape','anneal','frost','polish','window'];
 const isSurface=()=>['frost','polish'].includes(stage());
 const isRoll=()=>['gather','block','colour'].includes(stage());
+// A tap selects continuous rotation for this piece. A pointer release,
+// a stage boundary or a temporary pause only clears momentary input.
+let steadyTurn=false;
+const canTurn=()=>isRoll()||stage()==='bubble'||stage()==='shape';
+function togglePipe(){
+ if(!canTurn()||paused||collection.menu)return;
+ snd.unlock();steadyTurn=!steadyTurn;
+ swipe=steelDelta=0;board='';hud()
+}
 const cold=()=>s.stage==='shape'&&s.heat<=Shop.COLD+.025;
 const held=key=>Array.from(buttons.values()).includes(key);
 function localise(){
@@ -83491,7 +83515,7 @@ function indicators(){
  }
  if(['spread','colour'].includes(s.stage))preview();
  if(typeof hotGoal==='function')hotGoal();cursorHint();
- if(isRoll()||stage()==='bubble'||stage()==='shape')$('turn').style.setProperty('--spin',(s.spin%tau)+'rad');
+ if(canTurn())$('turn').style.setProperty('--spin',(s.spin%tau)+'rad');
 }
 function switchView(){
  if(intro||!isHot(s)||stage()==='spread')return;
@@ -83510,29 +83534,30 @@ function hud(){
  const late=s.progress>.5,hard=cold(),lift=s.heating,ready=s.ready,full=s.size>=1;
  let errant=Math.hypot(s.sagY,s.sagX)>.53||s.lobe>.31;
  const view=room.view===1||room.view===0&&['block','colour'].includes(A);
- let id=[A,zh,view,errant,s.catching,s.marver,room.at,room.moving,room.demand,hard,lift,ready,full,late,s.heat>.86,auto,paint,collection.solo,collection.aligned,collection.current?.rise===0,collection.parts.length,Math.floor(s.progress*5),s.t>.35].join('.');
+ let id=[A,zh,view,errant,s.catching,s.marver,room.at,room.moving,room.demand,hard,lift,ready,full,late,s.heat>.86,auto,steadyTurn,studioStudy.page,paint,collection.solo,collection.aligned,collection.current?.rise===0,collection.parts.length,Math.floor(s.progress*5),s.t>.35].join('.');
  if(board===id)return;board=id;turntable.controls();
  if(isHot(s)&&!dust){
   btn('camera',view?say('Workshop','工房'):say('Detail','特写'));
   info('camera',say('Switch view · V','切换视角 · V'))
  }
  let st='',name='',tip='',kb='',action='';
- const roll=say('Drag to turn the pipe, or hold Turn.','拖动吹管，或按住“转动”。');
+ const roll=steadyTurn?say('Tap Stop for manual control.','点“停转”可改为手动。'):
+  A==='gather'?say('Or drag to turn by hand.','也可拖动吹管，手动控制。'):say('Tap Turn once or drag by hand.','点一下“转动”即可持续转动，也可手动拖动。');
  switch(A){
  case 'gather':
-  st=say('Working furnace','熔炉');name=say('Gather','取料');tip=say('Hold Turn to wind molten glass onto the pipe. The first breath comes after rounding.','按住“转动”，将熔融的玻璃卷到吹管上。滚圆后再吹第一口气。');break;
+  st=say('Working furnace','熔炉');name=say('Gather','取料');tip=steadyTurn?say('Watch the molten glass wind around the tip.','看看玻璃料怎样卷到管头上。'):say('Tap Turn once. The pipe keeps turning as you gather.','点一下“转动”就能持续取料，不用按住。');break;
  case 'block':
   st=say('Bench','工作凳');name=say('Round the glass','整形');tip=say('Roll against the damp wooden block to centre the gather.','在湿木模中转动吹管，让玻璃料居中。');break;
  case 'bubble':
   st=say('Blowpipe','吹管');name=say('First breath','第一口气');tip=say('Hold Air to start a small bubble inside the gather.','按住“吹气”，在玻璃料中吹出小气泡。');
-  kb=say('Hold Space to blow','按住空格键吹气');break;
+  kb=say('T  Turn on/off    Hold Space to blow','T  持续转动 / 停转    按住空格键吹气');break;
  case 'spread':
   st=say('Colour table','色料台');name=say('Lay the frit','铺色粒');
   tip=say('Drag across the steel to scatter coloured glass. Change colour or leave the gaps clear.','在钢板上拖动铺开玻璃色粒。可以换色或留白。');
   action=say('Bring glass','移入玻璃泡');kb=say('A D  Position    Space  Pour    1–6  Colour    Z  Undo','A D  位置    空格  撒料    1–6  颜色    Z  撤销');break;
  case 'colour':
   st=say('Colour table','色料台');name=say('Roll through colour','滚动蘸色');
-  tip=ready?say('The grains have taken. Fuse them under a clear skin.','颗粒已附着，回热熔合后再套透明料。'):say('Hold Turn to collect the grains you laid on the steel.','按住转动，滚过钢板上铺好的色粒。');
+  tip=ready?say('The grains have taken. Fuse them under a clear skin.','颗粒已附着，回热熔合后再套透明料。'):steadyTurn?say('Watch the grains wrap around the bubble.','看看色粒怎样裹住玻璃泡。'):say('Tap Turn to roll the bubble through the grains.','点一下“转动”，让玻璃泡滚过色粒。');
   action=say('Fuse','熔合');break;
  case 'case':
   st=late?say('Working furnace','熔炉'):say('Reheating furnace','回热炉');
@@ -83541,17 +83566,17 @@ function hud(){
  case 'shape':
   st=lift?say('Reheating furnace','回热炉'):s.marver?say('Steel table','滚料台'):say('Hot shop','热工房');
   name=say('Blow and turn','边吹边转');
-  tip=say('Hold Air to blow. Move the mouse or hold Turn to centre the glass.','按住“吹气”。移动鼠标或按住“转动”，让玻璃保持居中。');
+  tip=steadyTurn?say('Hold Air to blow. The pipe keeps turning between breaths.','按住“吹气”。换气时吹管也会一直转。'):say('Tap Turn once to keep the glass centred. Hold Air to blow.','点一下“转动”让玻璃保持居中。按住“吹气”吹制。');
   if(errant&&!ready)tip=say('One side is heavy. Keep it, or hold Marver and roll it round.','一侧下垂了。保留它，或按住“滚料台”边滚边修整。');
   if(s.catching)tip=say('Take a breath. Keep the pipe moving.','换一口气，继续转动吹管。');
   if(hard&&!ready){name=say('The wall is stiff','玻璃变硬了');tip=say('Hold Reheat until the glass softens. Turn as it warms.','按住“回热”使玻璃软化，回热时继续转动。')}
   if(ready){name=say('Where will you stop?','何时停手？');tip=full?say('The wall is thin. Anneal when you are ready.','玻璃壁已经很薄了。准备好就送去退火。'):say('Stop here or stretch the colour with another breath.','可以停下，也可以再吹一口，拉伸色带。')}
   if(ready&&hard&&!full)tip=say('Anneal now, or reheat to keep blowing.','现在可退火，也可回热后继续吹制。');
   if(lift){name=say('Take another heat','回热');tip=s.heat>.86?say('Soft again. Release Reheat to return to the bench.','玻璃已软化。松开“回热”，回到工作位。'):say('Hold Reheat. Keep the glass turning in the heat.','按住“回热”，保持玻璃在炉中转动。')}
-  if(s.marver){name=say('Roll on steel','在钢板上滚动');tip=hard?say('The surface has chilled. Release and reheat.','玻璃表面已冷却。松开并回热。'):say('Move left and right to roll, or hold Turn. The steel cools the surface.','左右移动来回滚料，或按住“转动”。钢板会冷却玻璃表面。')}
+  if(s.marver){name=say('Roll on steel','在钢板上滚动');tip=hard?say('The surface has chilled. Release and reheat.','玻璃表面已冷却。松开并回热。'):steadyTurn?say('The glass rolls back and forth. Release Marver to lift it.','玻璃会来回滚动，松开“滚料台”即可抬起。'):say('Roll left and right by hand, or tap Turn to roll continuously.','左右移动来回滚料，或点一下“转动”自动滚料。')}
   if(room.moving){name=room.demand==='fire'?say('To the furnace','移向回热炉'):room.demand==='table'?say('To the marver','移向滚料台'):say('Back to the bench','回到工作位');
    tip=room.demand==='home'?say('Keep turning as the glass comes back.','移回时继续转动。'):say('Keep holding until the pipe reaches its station.','按住不放，直到吹管就位。')}
-  kb=say('← →  Turn     Space  Air     G  Reheat     M  Marver     V  View','← →  转动    空格  吹气    G  回热    M  滚料台    V  视角');
+  kb=say('T  Turn on/off    ← →  Turn    Space  Air    G  Reheat    M  Marver    V  View','T  持续转动 / 停转   ← →  转动   空格  吹气   G  回热   M  滚料台   V  视角');
   action=say('Anneal','退火');break;
  case 'anneal':
   st=say('Annealer','退火炉');
@@ -83594,7 +83619,7 @@ function hud(){
   kb=collection.edit?say('Drag on glass   ·   Z  Undo','在玻璃上拖动   ·   Z  撤销'):turntable.rotate?say('Drag or use arrows to rotate and tilt   ·   Space to spin','拖动或按方向键旋转与俯仰  ·  空格自动转动'):say('Drag glass to move   ·   Drag beside it to rotate','拖动玻璃调整位置   ·   拖动空白处旋转');
   action=say('Sketch & blow','画稿与吹制');break;
  }
- if(isRoll())kb=say('Drag or hold ← → to turn     V  View','拖动或按住 ← → 转动   V  视角');
+ if(isRoll())kb=say('T  Turn on/off    Drag or hold ← → to turn    V  View','T  持续转动 / 停转    拖动或按住 ← → 转动    V  视角');
  if(ready&&A==='gather'){action=say('To the bench','去工作凳');tip=say('The gather is full. Bring it to the wet block when you are ready.','取料完成。准备好后，移向湿木模。')}
  if(ready&&A==='block'){action=say('Start bubble','开始吹泡');tip=say('The gather is centred. Lift it from the block.','料已滚圆。将玻璃料移出木模。')}
  if(ready&&bub){action=say('Lay colour','铺色粒');tip=say('The first bubble holds. Prepare the colour table.','小泡已成形。准备色料台。')}
@@ -83605,8 +83630,7 @@ function hud(){
  if(rub)kb=say('Drag on the glass     Arrows to move · Space to work','在玻璃上拖动    方向键移动 · 空格加工');
  let touch=matchMedia('(pointer: coarse)').matches;
  if(touch){
-  if(hot&&!lift&&!s.marver&&!room.moving&&!ready&&!hard&&!s.catching&&!errant)tip=say('Hold Air to blow. Drag or hold Turn to centre the glass.','按住“吹气”，拖动或按住“转动”让玻璃保持居中。');
-  if(isRoll())kb=roll;else if(hot)kb=say('Drag to turn, or hold Turn with another finger.','拖动吹管，或用另一根手指按住“转动”。');
+  if(canTurn())kb=roll;
   else if(rub)kb=say('Trace a path with a fingertip.','用指尖在玻璃上划出轨迹。');else kb='';
  }
  label('name',name);label('hint',tip);label('station',st);label('keys',kb);
@@ -83620,11 +83644,18 @@ function hud(){
  $('sweep').disabled=!s.frit?.undo.length;
  if(!touch&&!hot&&!dust&&!rub&&!end&&ready)kb=say('Enter to continue','按回车继续');
  label('keys',kb);
- btn('turn',say('Turn','转动'),isRoll()||hot||bub,isRoll()&&!ready);
+ btn('turn',steadyTurn?say('Stop','停转'):say('Turn','转动'),canTurn(),isRoll()&&!ready&&!steadyTurn);
+ if(canTurn()){
+  $('turn').setAttribute('aria-pressed',String(steadyTurn));
+  info('turn',steadyTurn?say('Stop turning the pipe · T','停转吹管 · T'):say('Turn the pipe continuously · T','转动吹管，点一次即可持续转动 · T'))
+ }
  btn('roll',say('Marver','滚料台'),hot,s.marver);
  btn('heat',say('Reheat','回热'),hot&&!full,hard||lift);
  btn('air',say('Air','吹气'),bub&&!ready||hot&&!full,bub||!hard&&!ready&&!lift&&!s.marver&&!room.moving);
- btn('brush',auto?say('Pause','暂停'):say('Spin','自动转动'),end);
+ const spinLabel=auto?say('Pause','暂停'):say('Spin','自动转动');
+ btn('brush',spinLabel,end);
+ btn('studySpin',spinLabel,end&&studioStudy.guided&&studioStudy.page!=='stroke');
+ for(const id of ['brush','studySpin'])$(id).setAttribute('aria-pressed',String(auto));
  btn('compare',collection.solo?say('Group','组合'):say('Solo','单件'),end&&collection.parts.length>1);
  btn('photo',say('Image','图片'),end);
  btn('next',action,end||(ready&&(!hot||room.at==='home'&&!room.moving)),true);
@@ -83638,6 +83669,7 @@ function transition(){
  $('cut').animate([{opacity:.42},{opacity:0}],{duration:310,easing:'ease-out'})
 }
 function changed(continuing=false){
+ if(intro||!isHot(s))steadyTurn=false;
  if(!continuing)drop();board='';guide=null;lastPour=null;pourTime=0;pourZ=passTime=0;swatchKey='';
  cuts.length=0;stroke=false;desk.atlas.tool=1;brushTip();
  if(s.stage==='bubble'||s.stage==='spread'||s.stage==='colour'||s.stage==='case'||s.stage==='shape'){room.view=0;room.orbit=0}
@@ -83655,7 +83687,7 @@ function changed(continuing=false){
 }
 function begin(form=0,material=0,plan=null){
  if(room.unavailable){modal('graphics');return}
- room.reset();position=.27;snd.unlock();collection.tool='move';s=new Shop();s.form=form;s.material=material;s.frit=new Frit();paint=Forms[form][5];
+ room.reset();steadyTurn=false;position=.27;snd.unlock();collection.tool='move';s=new Shop();s.form=form;s.material=material;s.frit=new Frit();paint=Forms[form][5];
  intro=false;audioGate();desk.atlas=new Surface();desk.atlas.form=form;
  if(plan){
   s.tint=plan.s.tint?{...plan.s.tint}:null;s.profile=plan.s.profile||null;s.aspect=plan.s.aspect||0;desk.atlas.profile=s.profile;
@@ -83683,8 +83715,8 @@ function modal(mode){
  let ask=mode==='reset';
  label('dialogTitle',ask?say('Start over?','重新开始？'):say('Still Warm','余温'));
  $('copy').innerHTML=ask?say('<p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>'):
- say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Try one continuous stroke on the frosted Bell. Lift to finish, then turn both versions together. Or choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning the pipe. Drag, hold Turn or use the arrows. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it or attach it to the side. Invert the top piece to rest it on the one below. With a Veil, it can hang from the lid. Lift the Veil to lift both. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Use the arrow keys to rotate and tilt, Space for continuous rotation, and Front to reset the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Image saves a picture. Select Study to keep a version as A, compare with B and save editable glass and notes. Reopen your file from the gallery.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Download a study before closing the page.</small>',
- '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>先在钟罩雾面上一笔抛光，松手即完成，再同步旋转两件习作。也可选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和整形时只需转动吹管。拖动、按住“转动”或按方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入或侧接。最上方的构件可倒置在下方构件上。加上薄幕后，最上方的构件可从盖顶悬挂，随薄幕一起提起。也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。方向键改变视角，空格自动转动，“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。“图片”保存照片。选“习作”保留 A，与 B 对照，保存可编辑的习作和笔记。在作品廊可重新打开文件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面前请下载习作。</small>');
+ say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Try one continuous stroke on the frosted Bell. Lift to finish, then turn both versions together. Or choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning alone. Tap Turn once or press T to keep the pipe turning between steps. Tap Stop or press T again for manual control. Drag or hold an arrow key to turn by hand. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it or attach it to the side. Invert the top piece to rest it on the one below. With a Veil, it can hang from the lid. Lift the Veil to lift both. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Tap Spin or press Space to rotate continuously. Drag to change the angle and release to resume. Pause stops the spin. Front resets the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Image saves a picture. Select Study to keep a version as A, compare with B and save editable glass and notes. Reopen your file from the gallery.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Download a study before closing the page.</small>',
+ '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>先在钟罩雾面上一笔抛光，松手即完成，再同步旋转两件习作。也可选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和滚圆只需转动吹管。点一下“转动”或按 T，换工位时吹管也会一直转。点“停转”或再按一次 T 即可停下。也可手动拖动或按住左右方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入或侧接。最上方的构件可倒置在下方构件上。加上薄幕后，最上方的构件可从盖顶悬挂，随薄幕一起提起。也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。点“自动转动”或按空格即可持续旋转。拖动调整角度，松手后继续转。点“暂停”停下，点“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。“图片”保存照片。选“习作”保留 A，与 B 对照，保存可编辑的习作和笔记。在作品廊可重新打开文件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面前请下载习作。</small>');
  if(back)$('copy').innerHTML=say('<p>Back to sketch discards only this attempt. Your drawings and finished pieces stay in place.</p><p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>返回草图只放弃这次尝试，保留草图和已完成的构件。</p><p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>');
  btn('cancel',say('Cancel','取消'),ask);btn('primary',ask?say('Start over','重新开始'):say('Back','返回'),true,true);
  $('close').focus({preventScroll:true})
@@ -83720,11 +83752,11 @@ function playWalk(){
 $('straight').onclick=()=>{turntable.front();hud()};
 function expandGlass(){
  turntable.focused=!turntable.focused;
- turntable.rotate=true;auto=false;
+ turntable.rotate=true;
  collection.switch('move');turntable.controls()
 }
 $('inspect').onclick=expandGlass;
-$('brush').onclick=playWalk;
+$('studySpin').onclick=$('brush').onclick=playWalk;
 function save(){
  if(!collection.parts.length)return;
  let out=document.createElement('canvas');out.width=1600;out.height=1800;
@@ -83734,7 +83766,14 @@ function save(){
  const a=document.createElement('a');a.download='Still-Warm-'+Date.now()+'.png';a.href=out.toDataURL('image/png');a.click();
 }
 $('photo').onclick=save;
-for(let b of document.querySelectorAll('button[data-hold]:not(#brush)')){
+// Start on contact, including for a long press. Native clicks with zero
+// click count cover keyboard activation and assistive technology.
+$('turn').onpointerdown=e=>{
+ if(e.button!==0)return;
+ e.preventDefault();togglePipe()
+};
+$('turn').onclick=e=>{if(!e.detail)togglePipe()};
+for(let b of document.querySelectorAll('button[data-hold]')){
  // A thumb can keep the marver engaged and roll in one gesture.
  let rollX;
  if(b.id==='roll')b.onpointermove=e=>{
@@ -83783,7 +83822,7 @@ work.onpointerdown=e=>{
   guide={x:e.clientX,y:e.clientY};brushAt=null;
   if(studioStudy.page==='stroke')input(.09)
  }
- if(stage()==='window'&&!editing()){auto=false;board='';pointer.dragPart=!turntable.rotate&&collection.hit(e.clientX,e.clientY)}
+ if(stage()==='window'&&!editing()){pointer.dragPart=!turntable.rotate&&collection.hit(e.clientX,e.clientY)}
 };
 work.onpointermove=e=>{
  if(intro||paused)return;
@@ -83842,6 +83881,7 @@ window.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;
  if(e.target.tagName==='INPUT'&&(k.startsWith('Arrow')||['Home','End','PageUp','PageDown'].includes(k)))return;
  if(stage()==='window'&&k==='Home'){e.preventDefault();turntable.front();return}
+ if(k==='KeyT'&&canTurn()){e.preventDefault();if(!e.repeat)togglePipe();return}
  if(k==='KeyV'){if(!e.repeat){if(stage()==='window')expandGlass();else switchView()}return}
  if(k==='KeyZ'&&stage()==='spread'){sweep();return}
  if(k==='KeyZ'&&(isSurface()||stage()==='window')){undoStroke();return}
@@ -83863,8 +83903,8 @@ window.addEventListener('keydown',e=>{
 });
 function input(dt){
  let ax=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),ay=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
- let fire=keys.has('Space'),turn=ax||(held('turn')?1:swipe);
- const manualRoll=onSteel()&&!held('turn')&&!ax;
+ let fire=keys.has('Space'),turn=ax||(steadyTurn?1:swipe);
+ const manualRoll=onSteel()&&!steadyTurn&&!ax;
  if(manualRoll){
   const distance=clamp(steelDelta,-380*dt,380*dt);
   turn=distance/(190*Math.max(dt,.001));steelDelta-=distance;swipe=0
@@ -83917,8 +83957,8 @@ function input(dt){
   }else brushAt=null;
  }
  if(stage()==='window'&&!editing()){
-  if(ax||ay){auto=false;turntable.turn(ax*dt*1.52,ay*dt*.68)}
-  if(auto){clock+=dt;turntable.turn(dt*tau/(reduced.matches?42:23),0)}
+  if(ax||ay)turntable.turn(ax*dt*1.52,ay*dt*.68);
+  else if(auto&&!pointer&&!studioStudy.peek){clock+=dt;turntable.turn(dt*tau/(reduced.matches?42:23),0)}
  }
  if(stage()==='spread'){
   const heldPour=fire||held('pour')||pointer?.place;
@@ -83939,6 +83979,7 @@ function run(t){
  if(intro)return;
  let A=stage(),I=input(dt);
  let simdt=isHot(s)?room.route(s,dt,I):dt;
+ if(!simdt&&dt&&isHot(s)&&room.moving)s.carry(dt,I);
  s.step(simdt,I);
  if(stage()!==A){
   changed();if(s.stage==='window'){collection.finish();if(collection.menu)return}I=input(.001);
@@ -84004,7 +84045,7 @@ globalThis.hotGoal=(()=>{
   }else if(warming){
    text=s.heat>.86?say('Release Reheat','松开回热'):say('Reheat to 86%','回热至 86%');
   }else if(s.marver){
-   text=cold?say('Release and reheat','松开后回热'):say('Roll left and right','左右来回滚料');
+   text=cold?say('Release and reheat','松开后回热'):steadyTurn?say('Rolling','滚料中'):say('Roll left and right','左右来回滚料');
   }else if(full){
    text=say('Anneal now ✓','可以退火了 ✓');
   }else if(cold){
@@ -84024,7 +84065,7 @@ globalThis.hotGoal=(()=>{
   const done=s.ready,rolling=stage!=='case';
   const complete=stage==='gather'?say('Gather complete','取料完成'):
    stage==='block'?say('Centred','已居中'):say('Colour picked up','蘸色完成');
-  const label=done?complete:rolling?(s.progress>0?say('Keep turning','继续转动'):say('Hold Turn','按住转动')):
+  const label=done?complete:rolling?(steadyTurn?say('Turning','转动中'):s.progress>0?say('Keep turning','继续转动'):say('Tap Turn','点一下转动')):
    s.progress<.5?say('Fusing colour','熔合色料'):say('Adding clear glass','套透明料');
   const p=done?100:pct(s.progress);
   if(message.data!==label)message.data=label;
@@ -84117,7 +84158,7 @@ function cursorHint(){
  }else if(!room.moving&&a==='bubble'&&!s.ready){
   txt=s.catching?say('Breathe in','吸气'):held?say('Blowing','吹气中'):say('Hold to blow','按住吹气')
  }else if((isRoll()&&!s.ready||a==='shape')&&!room.moving){
-  if(held||pointer?.orbit)return hide();
+  if(held||pointer?.orbit||steadyTurn)return hide();
   native='ew-resize';txt=s.marver?say('↔ Roll on steel','↔ 在钢板上滚动'):a==='shape'?say('↔ Move to turn','↔ 移动鼠标转动'):say('↔ Drag to turn','↔ 拖动旋转')
  }else return hide();
  cue.hidden=false;cue.dataset.action=mode;cue.dataset.active=held?'1':'0';
@@ -84385,7 +84426,7 @@ const studioStudy={
    const pair=this.meta.editA?{current:{...this.meta.before,yaw:view.yaw,pitch:view.pitch},before:view}:{current:view,before:this.meta.before};
    const contents=Folio.encode({...pair,title:this.title(),note:this.meta.note});
    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([contents],{type:'application/json'}));
-   link.download='Still-Warm-'+this.title().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,55)+'-09.json';
+   link.download='Still-Warm-'+this.title().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,55)+'-10.json';
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
    label('fileResult',say('Study prepared. Reopen the download from Gallery → Open study.','习作已准备好。可从“作品廊 → 打开习作”载入下载的文件。'))
   }catch(e){label('fileResult',say('This study could not be saved. Try a smaller composition.','无法保存，请尝试减少构件。'))}
@@ -84442,7 +84483,7 @@ $('crownLift').oninput=e=>{collection.current.crownLift=+e.target.value;collecti
 // The same pieces, outlines and colours travel from paper to the hot shop.
 function gallery(){
  studioStudy.localise();
- label('edition',say('Glass study    /    09','玻璃习作    /    09'));
+ label('edition',say('Glass study    /    10','玻璃习作    /    10'));
  label('dedication',say('For Zhao Jinya','余温　·　为赵瑾雅而作'));
  label('galleryTitle',say('Gallery','作品廊'));
  label('howStart',say('Choose a work to recreate, or begin with a blank sheet.','选择一件作品重新创作，或从一张白纸开始。'));
