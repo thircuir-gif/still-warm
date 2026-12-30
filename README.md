@@ -6,7 +6,7 @@ An independent glassblowing game by Jérémie Thircuir, inspired by the work of 
 
 ## A study in light
 
-In *Blurred Flower Shadow*, how much of the green rim can you see through pink? Choose **Polish a Bell**. Lift the Bell to see what sits inside. Lower it, drag to choose an angle and select **Polish here**. Rub one spot. Lifting your finger ends the stroke. Hold **Hold for before** to see the untouched surface from the same angle.
+In *Blurred Flower Shadow*, how much of the green rim can you see through pink? Choose **Polish a Bell**. Lift the Bell to see what sits inside. Lower it, drag to choose an angle and select **Polish here**. Rub one spot. Lifting your finger ends the stroke. Press **Hold for before** to see the untouched surface from the same angle.
 
 Keep A and try B on fresh frost. Drag either version to turn both under the same light. Or choose **Blow Bell** to make a new outer wall for the same inner forms.
 
@@ -15,6 +15,8 @@ Keep A and try B on fresh frost. Drag either version to turn both under the same
 Choose one of eight works or use **Free composer**. Draw one side or a closed outline. Give each element its own colours. Bells and Veils enclose the group.
 
 Choose **View in glass**. Drag to rotate or tilt. **Spin** turns the work, **Front** restores the starting view and **Adjust** shows the tools on a phone. Select a part to move, frost or polish. On a Bell enclosing other elements, **Crown** raises the top while the pink transition stays at the same height. **Space** adjusts the gap around the group.
+
+Stacked pieces settle on the surface below. **Side** follows the contour of the selected host. Raised inserts have a glass foot. With a Veil, choose **Hang** on the top piece. Its neck meets the lid, and **Gap** sets the distance between the tips. Lift the Veil and the hanging piece comes with it. Without that support, **Invert** rests the piece on the stack. These contact rules are a visual interpretation. They cannot predict whether real glass will balance or bear a load.
 
 At the furnace, gather and round by turning alone. Hold **Turn**, drag or use the arrow keys. At the bench, hold **Air** or the space bar for the first bubble. Spread coloured grains, pick them up and fuse the colour. During shaping, move the mouse or hold **Turn**. Hold G to reheat or M to work on the steel. Roll back and forth or hold **Turn** for assisted rolling. Use **Frost** and **Polish** to finish the surface.
 
@@ -35,6 +37,8 @@ Select **中** for Simplified Chinese. The game needs WebGL 2 and works best on 
 保留 A，换一件雾面钟罩再试一次。拖动任一习作，两件作品就会在同一束光下同步转动。也可选择“吹制钟罩”，为内部构件重新制作外罩。
 
 从作品廊选择一件作品，或点“自由创作”。画出侧边或闭合轮廓，分别为各个构件配色。钟罩和薄幕始终罩在整件作品外面。点“玻璃预览”，左右拖动可旋转，上下拖动可俯仰。在手机上点“调整”显示工具。改变“罩顶”高度时，粉色渐变的位置保持不变。
+
+叠放的构件会落在下方的玻璃上。侧接构件紧贴主体轮廓，抬高的内层构件由玻璃底座支撑。加上薄幕后，可将最上方的构件倒悬在盖顶，调整两端之间的空隙。提起薄幕时，悬挂的构件也会一起提起。没有支撑时，倒置构件会落在下方构件上。这些规则只用于表现造型，不能判断真实玻璃的平衡或承重。
 
 取料和滚圆时只需转动吹管，到工作凳再吹出初泡。撒上色粒，滚动蘸色，加热熔合。按住 G 回热，按住 M 在钢板上左右滚料，也可按住“转动”辅助滚料。最后用喷砂和抛光改变表面。
 
