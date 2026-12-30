@@ -8,17 +8,19 @@ An independent glassblowing game by Jérémie Thircuir, inspired by the work of 
 
 In *Blurred Flower Shadow*, how much of the green rim can you see through pink? Choose **Polish a Bell**. Lift the Bell to see what sits inside. Lower it, drag to choose an angle and select **Polish here**. Rub one spot. Lifting your finger ends the stroke. Press **Hold for before** to see the untouched surface from the same angle.
 
-Keep A and try B on fresh frost. Drag either version to turn both under the same light. Or choose **Blow Bell** to make a new outer wall for the same inner forms.
+Keep A and try B on fresh frost. Tap **Spin** or drag either version to turn both under the same light. Or choose **Blow Bell** to make a new outer wall for the same inner forms.
 
 ## Sketch and blow
 
 Choose one of eight works or use **Free composer**. Draw one side or a closed outline. Give each element its own colours. Bells and Veils enclose the group.
 
-Choose **View in glass**. Drag to rotate or tilt. **Spin** turns the work, **Front** restores the starting view and **Adjust** shows the tools on a phone. Select a part to move, frost or polish. On a Bell enclosing other elements, **Crown** raises the top while the pink transition stays at the same height. **Space** adjusts the gap around the group.
+Choose **View in glass**. Drag to rotate or tilt. Tap **Spin** for continuous rotation. Drag to change the angle and release to resume. **Pause** stops it, **Front** restores the starting view and **Adjust** shows the tools on a phone. Select a part to move, frost or polish. On a Bell enclosing other elements, **Crown** raises the top while the pink transition stays at the same height. **Space** adjusts the gap around the group.
 
 Stacked pieces settle on the surface below. **Side** follows the contour of the selected host. Raised inserts have a glass foot. With a Veil, choose **Hang** on the top piece. Its neck meets the lid, and **Gap** sets the distance between the tips. Lift the Veil and the hanging piece comes with it. Without that support, **Invert** rests the piece on the stack. These contact rules are a visual interpretation. They cannot predict whether real glass will balance or bear a load.
 
-At the furnace, gather and round by turning alone. Hold **Turn**, drag or use the arrow keys. At the bench, hold **Air** or the space bar for the first bubble. Spread coloured grains, pick them up and fuse the colour. During shaping, move the mouse or hold **Turn**. Hold G to reheat or M to work on the steel. Roll back and forth or hold **Turn** for assisted rolling. Use **Frost** and **Polish** to finish the surface.
+At the furnace, **tap Turn once** or press **T**. The pipe keeps turning as you move between stations, blow or reheat. Tap **Stop** or press **T** again for manual control. You can drag or use the arrow keys. During shaping, moving the mouse also turns the pipe.
+
+Gather and round by turning alone. At the bench, hold **Air** or the space bar for the first bubble. Spread coloured grains, pick them up and fuse the colour. Hold **Reheat** or G to warm the glass. Hold **Marver** or M to roll on the steel. With continuous turning on, the glass rolls back and forth. Use **Frost** and **Polish** to finish the surface.
 
 ## Save a study
 
@@ -34,13 +36,15 @@ Select **中** for Simplified Chinese. The game needs WebGL 2 and works best on 
 
 在《花影》中，隔着粉色能看见多少绿色？选择“抛光钟罩”。提起钟罩，看看里面有什么。放下钟罩，拖动选择角度，点“在这里抛光”。在一处来回擦，松手即完成这一笔。按住“按住看原样”，可从同一角度查看抛光前的效果。
 
-保留 A，换一件雾面钟罩再试一次。拖动任一习作，两件作品就会在同一束光下同步转动。也可选择“吹制钟罩”，为内部构件重新制作外罩。
+保留 A，换一件雾面钟罩再试一次。点“自动转动”或拖动任一习作，两件作品就会在同一束光下同步转动。也可选择“吹制钟罩”，为内部构件重新制作外罩。
 
-从作品廊选择一件作品，或点“自由创作”。画出侧边或闭合轮廓，分别为各个构件配色。钟罩和薄幕始终罩在整件作品外面。点“玻璃预览”，左右拖动可旋转，上下拖动可俯仰。在手机上点“调整”显示工具。改变“罩顶”高度时，粉色渐变的位置保持不变。
+从作品廊选择一件作品，或点“自由创作”。画出侧边或闭合轮廓，分别为各个构件配色。钟罩和薄幕始终罩在整件作品外面。点“玻璃预览”，左右拖动可旋转，上下拖动可俯仰。点“自动转动”后，仍可拖动调整角度，松手后作品会继续转。点“暂停”即可停下。在手机上点“调整”显示工具。改变“罩顶”高度时，粉色渐变的位置保持不变。
 
 叠放的构件会落在下方的玻璃上。侧接构件紧贴主体轮廓，抬高的内层构件由玻璃底座支撑。加上薄幕后，可将最上方的构件倒悬在盖顶，调整两端之间的空隙。提起薄幕时，悬挂的构件也会一起提起。没有支撑时，倒置构件会落在下方构件上。这些规则只用于表现造型，不能判断真实玻璃的平衡或承重。
 
-取料和滚圆时只需转动吹管，到工作凳再吹出初泡。撒上色粒，滚动蘸色，加热熔合。按住 G 回热，按住 M 在钢板上左右滚料，也可按住“转动”辅助滚料。最后用喷砂和抛光改变表面。
+在熔炉前，**点一下“转动”** 或按 **T**，不用一直按住。换工位、吹气、回热时，吹管都会继续转。点“停转”或再按一次 **T** 即可停下。也可手动拖动或按住左右方向键转动，塑形时移动鼠标也能转动吹管。
+
+取料和滚圆时只需转动吹管。到工作凳后，按住“吹气”或空格键吹出初泡。撒上色粒，滚动蘸色，加热熔合。按住“回热”或 G 回热，按住“滚料台”或 M 在钢板上滚料。开启持续转动后，玻璃会自动来回滚动。最后用喷砂和抛光改变表面。
 
 在草图或玻璃预览中打开“习作”，保留 A 后再改动构件。对照 A 和 B，写下笔记，点“保存习作”。从作品廊选择“打开习作”，载入下载的 .json 文件即可继续编辑。“保存图片”导出 PNG。文件保存在本机，刷新或关闭网页前请先下载习作。每个文件最多保存两个版本，每个版本最多 32 个构件，文件总大小不超过 32 MiB。撤销记录和吹制中的进度不保存。
 
