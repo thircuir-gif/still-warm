@@ -726,7 +726,7 @@ body:not([data-scene=spread]) :is(#railPin,#specimenLine),body:not(:is([data-sce
 #book,#mix{position:absolute;inset:0;z-index:6;background:#f8f8f6;padding:0 clamp(16px,3vw,62px);overflow:auto;touch-action:pan-y}
 #book{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #book *:not(canvas,input),#mix *:not(input){touch-action:pan-y}
-body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
+body.drawing #studio>:not(#book,#mix,#modal,#folio){visibility:hidden}
 .bookbar,.bookEnd,.bookNav,.drawRow,.pickRow,#stops{display:flex;align-items:center;gap:8px}
 .bookbar{justify-content:space-between;border-bottom:1px solid #332a211f;padding:17px 0}
 .bookEnd{justify-content:flex-end;border-top:1px solid #332a211f;padding:14px 0}
@@ -874,6 +874,103 @@ body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
 }
 @media(max-width:360px){#book .bookEnd button{padding:0 6px;font-size:11px}}
 
+
+/* A photograph begins the exercise. The only colours are in the work. */
+#cover #startBell{display:grid;grid-template-columns:clamp(112px,15vw,238px) 1fr auto;gap:clamp(16px,3vw,55px);width:100%;height:auto;white-space:normal;padding:0 3% 0 0;text-align:left;border-radius:0;border:0;background:#f0efec;margin:clamp(14px,2.6vh,32px) 0 22px;overflow:hidden;touch-action:pan-y}
+#bellDetail{width:100%;height:clamp(94px,13vh,146px);object-fit:cover;object-position:50% 48%;mix-blend-mode:multiply}
+.bellLine{display:grid;gap:7px}
+#firstLight{letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:#685856}
+#offerTitle{font:normal clamp(24px,2.4vw,41px)/1.03 var(--book);letter-spacing:-.025em}
+#offerAction{font-size:16px;color:var(--oxide)}
+#cover #startBell:hover{background:#f1e9e6;box-shadow:none}
+#cover #startBell:active{color:inherit}
+.galleryControls,#studyNav,#shelfButtons,#studyVersions,.fileActions,#folio .titleRow{display:flex;align-items:center;gap:8px}
+#openProject{height:48px}
+body.exercise :is(#sight,#footer,#tools,#touchup,.smallLogo,#status){display:none!important}
+body.exercise header{justify-content:flex-end}
+#essay{position:absolute;inset:0;pointer-events:none}
+#studyNav{position:absolute;top:calc(24px + env(safe-area-inset-top));left:var(--margin)}
+#studyNav button{height:42px;font-size:14px;padding:0 17px}
+#prior{position:absolute;left:50%;transform:translateX(-50%);top:calc(24px + env(safe-area-inset-top));height:38px;font-size:14px}
+@media(max-width:900px){#prior{top:calc(58px + env(safe-area-inset-top));height:32px;padding:0 12px;font-size:13px}}
+@media(max-height:540px){#prior{top:10px;font-size:12px}}
+#pairNames{position:absolute;inset:calc(69px + env(safe-area-inset-top)) 0 auto;display:grid;grid-template-columns:1fr 1fr;text-align:center;font:italic 23px var(--book);color:#665650}
+#promptShelf{position:absolute;left:var(--margin);right:var(--margin);bottom:calc(4.1vh + env(safe-area-inset-bottom));display:flex;align-items:end;justify-content:space-between;gap:12px 34px}
+#promptShelf>div:first-child{min-width:0;max-width:630px}
+#askTitle{font:normal clamp(26px,3.2vw,47px)/1.05 var(--book);margin:8px 0 7px;letter-spacing:-.03em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#askHint,#folio p{font:normal 15px/1.42 var(--sans);color:#5e5955}
+#shelfButtons{justify-content:end;flex-wrap:wrap;flex-shrink:0;max-width:54%}
+#shelfButtons button{padding:0 clamp(10px,1.4vw,20px)}
+#studio #modal{z-index:12}
+#folio{width:min(460px,94vw);max-height:92dvh;border:0;box-shadow:0 20px 80px #22160325;color:inherit;padding:clamp(18px,3.2vw,32px);background:#fcfbf9;border-radius:4px;overscroll-behavior:contain;touch-action:pan-y}
+#folio::backdrop{background:#24252440;backdrop-filter:blur(8px)}
+#folio h2{font:normal 38px/1.1 var(--book);letter-spacing:-.035em;margin:10px 0 20px}
+#folio .titleRow,.fileActions{justify-content:space-between}
+#folio label{display:block;margin-bottom:15px;font-size:13px}
+#folio :is(input,textarea){display:block;width:100%;border:1px solid #48312033;border-radius:3px;background:white;padding:10px;font:16px/1.38 var(--sans);margin-top:6px;user-select:text;-webkit-user-select:text;touch-action:auto;resize:vertical}
+#folio button{height:42px;padding:0 14px;font-size:14px}
+#folio section button{white-space:normal;min-height:42px;height:auto;padding-block:8px;overflow-wrap:anywhere}
+#folio #endFile{padding:0;font-size:22px}
+#folio p{font-size:14px;margin:14px 0}
+#folio #fileResult{color:var(--oxide);margin-bottom:0}
+#fileResult:empty{display:none}
+#sessions{display:grid;gap:6px;grid-template-columns:1fr;overflow-y:auto;max-height:33dvh;touch-action:pan-y}
+#sessions button{touch-action:pan-y;justify-content:start;text-align:left}
+@media(max-width:930px){
+ #shelfButtons{max-width:47%}
+ #shelfButtons button{font-size:14px;height:42px}
+ .galleryIntro{gap:10px}
+ #cover .galleryControls button{font-size:14px;padding:0 15px;height:42px}
+}
+@media(max-width:820px) and (min-height:541px){
+ #studyNav{top:calc(15px + env(safe-area-inset-top))}
+ #studyNav button{height:34px;padding:0 10px;font-size:13px}
+ #studyNav{gap:5px}
+ #pairNames{top:calc(60px + env(safe-area-inset-top))}
+ #promptShelf{display:grid;grid-template-columns:1fr;bottom:calc(2.7vh + env(safe-area-inset-bottom))}
+ #shelfButtons{max-width:none;justify-content:start}
+ #shelfButtons:has(#angleBack:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #shelfButtons button{flex:1;padding:0 5px}
+ #askHint{font-size:14px}
+ #askStep{letter-spacing:.1em}
+ #sight button{gap:4px}
+ #cover #startBell{grid-template-columns:25% 1fr;gap:6px 13px;padding-right:12px;margin:16px 0 19px}
+ #bellDetail{grid-row:1/3;height:100%;min-height:112px;max-height:148px;object-fit:cover}
+ .bellLine{padding-top:12px}
+ #firstLight{font-size:9.5px;letter-spacing:.08em}
+ #offerTitle{font-size:clamp(20px,4.9vw,28px)}
+ #offerAction{font-size:13px;align-self:start;padding-bottom:12px}
+ .galleryIntro{flex-wrap:wrap}
+ #cover .galleryControls button{font-size:13px;height:38px}
+}
+@media(max-width:500px){
+ #studyNav{left:10px}
+ #studyNav button{font-size:12px;padding:0 8px}
+ .exercise #studioNav{gap:4px}
+ #sight button{font-size:12px;padding:0 8px}
+ #sight svg{display:none}
+ #countLabel{display:none}
+ #book .bookEnd{justify-content:space-between}
+ #book .bookEnd button{flex:auto}
+ .galleryControls{width:100%}
+ #cover .galleryControls button{flex:1;padding:0 8px}
+}
+@media(max-width:369px){
+ .exercise #reset,[data-scene=window] #reset{display:none}
+ #sight button{padding:0 6px}
+ #shelfButtons button,#folio section button{font-size:13px}
+}
+@media(max-height:540px){
+ #studyNav{top:10px}
+ #studyNav button,#shelfButtons button{font-size:12px;height:32px;padding:0 9px}
+ #pairNames{top:40px;font-size:18px}
+ #promptShelf{bottom:3vh;gap:8px}
+ #askTitle{font-size:22px;margin:5px 0}
+ #askHint{font-size:12px}
+ #askStep{font-size:9px}
+ #shelfButtons{gap:4px}
+ #cover #startBell{margin:10px 0}
+}
 </style>
 </head>
 <body data-scene="intro">
@@ -900,8 +997,11 @@ body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
 <section id="cover">
  <div class="galleryPage">
   <div class="title"><h1>Still <em>Warm</em></h1><p id="dedication"></p></div>
-  <div class="galleryIntro"><div><h2 id="galleryTitle"></h2><p id="howStart"></p></div>
-   <button id="arrange" class="accent"></button></div>
+  <button id="startBell">
+    <img id="bellDetail" alt=""><span class="bellLine"><small id="firstLight"></small><strong id="offerTitle"></strong></span><span id="offerAction"></span>
+   </button>
+   <div class="galleryIntro"><div><h2 id="galleryTitle"></h2><p id="howStart"></p></div>
+   <div class="galleryControls"><button id="openProject"></button><button id="arrange" class="accent"></button></div></div>
   <div id="works"></div>
   <div class="byLine"><span id="credit"></span><span id="rights"></span></div>
  </div>
@@ -920,14 +1020,15 @@ body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
  <label><span id="ScaleLabel"></span><input id="partScale" type="range" min="10" max="175" step="1"><output id="outScale"></output></label>
 <label><span id="OffsetLabel"></span><input id="partOffset" type="range" min="-85" max="85" step="1"><output id="outOffset"></output></label>
 <label><span id="HeightLabel"></span><input id="partHeight" type="range" min="0" max="100" step="0.1"><output id="outHeight"></output></label>
-<label><span id="VeilLabel"></span><input id="partVeil" type="range" min="0" max="100" step="1"><output id="outVeil"></output></label>
+<label id="raiseControl" hidden><span id="raiseText"></span><input type="range" id="crownLift" min="0" max="45" step="1"><output id="liftAmount"></output></label>
+ <label><span id="VeilLabel"></span><input id="partVeil" type="range" min="0" max="100" step="1"><output id="outVeil"></output></label>
  </div>
  <div class="order" id="relations"><div id="mount"><select id="where"></select><span aria-hidden="true" id="relationName"></span></div><button id="lift" hidden></button><button id="toWall" hidden></button><button id="lower">↓</button><button id="higher">↑</button><button id="discard"></button><button id="remake" hidden></button></div>
  <div class="order" id="sourcing"><button id="more"></button><button id="replace"></button></div>
 </section>
 <aside id="sight" hidden>
  <button id="straight"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v10l-9 4-9-4zM3 8l9 4 9-4m-9 4v10"/></svg><span></span></button>
- <button id="inspect"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg><span></span></button>
+ <button id="filesButton"></button><button id="inspect"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg><span></span></button>
 </aside>
 <div id="aim" hidden><i></i><span></span></div>
 <div id="intent" hidden><span></span><i><u></u></i></div>
@@ -989,7 +1090,7 @@ body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
   </aside>
  </div>
  <dialog id="loupe" aria-labelledby="plateTitle"><img id="detailPhoto" alt=""><button id="dismissPhoto">×</button></dialog>
- <div class="bookEnd"><span id="countLabel"></span><button id="seeGlass"></button><button class="accent" id="blowSelected"></button></div>
+ <div class="bookEnd"><span id="countLabel"></span><button id="bookFile"></button><button id="seeGlass"></button><button class="accent" id="blowSelected"></button></div>
 </section>
 <section id="mix" role="dialog" aria-modal="true" aria-labelledby="mixTitle" hidden>
  <div class="mixPanel">
@@ -1007,6 +1108,44 @@ body.drawing #studio>:not(#book,#mix,#modal){visibility:hidden}
   </div>
  </div>
 </section>
+
+<div id="essay" hidden>
+ <div id="studyNav">
+  <button id="exitLight"></button>
+  <button id="studyFile"></button>
+ </div>
+ <button id="prior" hidden></button>
+ <div id="pairNames" hidden><span id="nameA">A</span><span id="nameB">B</span></div>
+ <div id="promptShelf">
+  <div><div id="askStep" class="eyebrow"></div>
+   <h2 id="askTitle"></h2><p id="askHint" role="status"></p>
+  </div>
+  <div id="shelfButtons">
+   <button id="angleBack"></button><button id="revisit"></button>
+   <button id="editionA"></button><button id="editionB" class="accent"></button>
+  </div>
+ </div>
+</div>
+<dialog id="folio" aria-labelledby="folioHeading">
+ <form id="fileForm" method="dialog">
+ <div class="titleRow"><span id="paperType" class="eyebrow"></span><button id="endFile" type="submit" class="icon">×</button></div>
+ <h2 id="folioHeading"></h2>
+ <section id="writing">
+  <label><span id="titleLabel"></span><input type="text" id="projectTitle" maxlength="80" autocomplete="off"></label>
+  <label><span id="noteLabel"></span><textarea id="projectNote" rows="3" maxlength="1500"></textarea></label>
+  <div id="studyVersions"><button type="button" id="pinStudy"></button><button type="button" id="seePair"></button></div>
+  <p id="pinHelp"></p>
+  <div class="fileActions"><button type="button" id="still"></button><button class="accent" type="button" id="saveProject"></button></div>
+ </section>
+ <section id="reading">
+  <div id="sessions"></div>
+  <p id="openHelp"></p>
+  <button class="accent" id="fromDisk" type="button"></button>
+  <input type="file" hidden id="readProject" accept=".json,.stillwarm,application/json">
+ </section>
+ <p id="fileResult" role="status"></p>
+ </form>
+</dialog>
 
 <div id="modal"  hidden><section role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
  <button id="close" class="icon" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
@@ -78701,7 +78840,7 @@ globalThis.Shop = (() => {
   });
 })();
 </script>
-<script>// Still Warm 04 · contact, air, fire. No backing track or room loop.
+<script>// Still Warm 08 · contact, air, fire. No backing track or room loop.
 // Start only from a gesture. A missing AudioContext leaves the game playable.
 globalThis.ShopSound = class ShopSound {
   constructor() {
@@ -78912,6 +79051,8 @@ globalThis.ShopSound = class ShopSound {
     const brush = input.brushing && (polish || stage === 'frost' || windowLight);
     const drag = windowLight && input.dragging && !brush;
     const unit = x => Math.min(1, Math.max(0, x || 0));
+    // On steel the routed turn is signed, and stops at arm's reach.
+    // Both directions excite the same rail at the same speed.
     const turn = Math.sqrt(unit(Math.abs(input.turn)));
     const roll = (block || colour || shape || bubble) && !heating && !input.inTransit ? turn : 0;
     const air = (shape || bubble) && flowing;
@@ -78956,11 +79097,15 @@ globalThis.ShopSound = class ShopSound {
 
     const load = unit(input.pressure), rub = brush ? .19 + .81*Math.sqrt(load) : 0;
     const slide = drag ? .53 + .47*load : 0, grit = .68 + .43*fast;
+    // The local frost is sampled before this pass. Let the abrasive hiss
+    // disappear, leaving a quieter, lower pad sound on the cleared patch.
+    const frost = polish && Number.isFinite(input.frostLeft) ? unit(input.frostLeft) : 1;
+    const pad = .31 + .69*frost;
     this.weight((roll*(marver ? .137 : .087) + slide*.082) * grit, drag ? 370 : 179 + 84*turn);
-    this.rub(grit*(.045*roll + rub*(polish ? .124 : .055) + .044*slide),
-             brush ? (polish ? 450 + 394*load : 2260 + 450*load) :
+    this.rub(grit*(.045*roll + rub*(polish ? .124*pad : .055) + .044*slide),
+             brush ? (polish ? (450 + 394*load)*(.68 + .32*frost) : 2260 + 450*load) :
              drag ? 960 + 479*load : (marver || colour ? 1340 : 729) + 200*turn);
-    this.hiss((block ? .037*roll*heat : 0) + rub*(polish ? .009 : .043),
+    this.hiss((block ? .037*roll*heat : 0) + rub*(polish ? .009*frost : .043),
               polish ? 2030 : 3510 + 448*slow);
     this.grains(pour ? .198 : colour ? .111*roll : .075*(polish ? 0 : rub),
                 pour ? 6240 : 3630, .018);
@@ -79536,14 +79681,21 @@ class Scene{
    room.can.style.opacity=1;room.render(s,dt,i);return
   }
   if(anneal){
-   if(p<.24){room.can.style.opacity=1-smooth(p/.24);room.render(s,dt,i)}
+   if(p<.24){room.can.style.opacity=1-smooth(p/.151);room.render(s,dt,i)}
    $('passing').style.opacity=0;
    let h=this.H,w=this.W,L=Math.min(h*.452,w*.38*formAspect(s)),shelf=h*(this.stacked?.594:.706);
    let cut=smooth((p-.815)/.105),target=this.layout(s);
    let cy=lerp(shelf-L*.522,target.cy,cut),cx=.5*w,r=lerp(L/formAspect(s),target.r,cut);
    L=lerp(L,target.l,cut);
-   c.save();c.globalAlpha=smooth((p-.09)/.18);
-   this.vessel(c,this.model(s,true,{depth:0,grain:0,power:s.density*(.63+.37*p)}),cx,cy,r,L);
+   const from=room.lastShape,t=reduced.matches||!from?1:smooth((p-.07)/.36);
+   const model=this.model(s,true,{depth:0,grain:0,power:s.density*(.63+.37*p)});
+   c.save();c.globalAlpha=smooth((p-.026)/.145);
+   if(t<1){
+    const axis=from.angle+Math.PI*.5;
+    c.translate(lerp(from.cx,cx,t),lerp(from.cy,cy,t));
+    c.rotate(Math.atan2(Math.sin(axis),Math.cos(axis))*(1-t));
+    this.art.draw(c,model,this.atlas,lerp(from.radius,r,t)*2.84,lerp(from.length,L,t)*1.10)
+   }else this.vessel(c,model,cx,cy,r,L);
    c.restore()
   } else if(work)this.standing(c,s,i,dt)
  }
@@ -79569,10 +79721,14 @@ class Scene{
   document.querySelector('.window').style.transform='translateX('+(-turn*4)+'%)';
   if(view){
    this.currentModel={shade:shadow};
-   const stamp=[this.W,this.H,turntable.yaw,turntable.pitch,turntable.focused,auto,!!pointer,keys.size].join('/');
+   const stamp=[this.W,this.H,studioStudy.page,turntable.yaw,turntable.pitch,turntable.focused,auto,!!pointer,keys.size].join('/');
    if(collection.lastDraw===stamp)return;
    daylight??=new Daylight();
-   daylight.render(c,this.W,this.H);
+   if(studioStudy.paired)daylight.pair(c,this.W,this.H);
+   else if(studioStudy.peek){
+    const data=daylight.measure(this.W,this.H,true,studioStudy.baseline);
+    daylight.render(c,this.W,this.H,true,{data,span:data})
+   }else daylight.render(c,this.W,this.H);
    collection.lastDraw=stamp;return
   }
   let dark=this.model(s,true,{turn,shade:shadow});
@@ -80329,7 +80485,7 @@ class Maker {
   g.traverse(o=>{if(o.isGroup&&o!==g)combine(o)});
   this.last=new V();this.phase=0;this.direction=new V(1,0,0);
  }
- pose({mouth,tip,spin=0,blow=0,move=0,effort=0,time=0,floorZ=mouth.z,beside=0}){
+ pose({mouth,tip,spin=0,blow=0,move=0,effort=0,time=0,floorZ=mouth.z,beside=0,steel=0,stroke=0}){
   const V=THREE.Vector3,X=new V(1,0,0);
   const axis=tip.clone().sub(mouth).normalize(),work=Math.min(1,Math.max(0,blow));
   const reach=mouth.y,rest=work>0?0:1,angle=Math.atan2(axis.y,axis.x);
@@ -80340,10 +80496,12 @@ class Maker {
   // At the working furnace the shaft runs across the front of the torso.
   // The hands follow the steel, while the face turns to watch the gather.
   chin.lerp(new V(mouth.x+.237,1.425,mouth.z-.31),beside);
+  // Let the arms travel further than the torso on the marver.
+  chin.z+=(floorZ-mouth.z)*.60*steel;
   this.head.position.copy(chin);
   const gaze=tip.clone().sub(chin);gaze.y-=.061;
   const pitch=nod+beside*(Math.atan2(gaze.y,Math.hypot(gaze.x,gaze.z))-nod);
-  const bearing=-Math.atan2(gaze.z,gaze.x)*beside;
+  const bearing=-Math.atan2(gaze.z,gaze.x)*(beside+steel);
   this.head.rotation.set(0,bearing,pitch,'YXZ');
   const blink=Math.abs((time+1.6)%4.37-2.185);
   for(const eye of this.eyes)eye.scale.y=.035+.965*Math.min(1,blink/.09);
@@ -80378,7 +80536,10 @@ class Maker {
   for(const limb of this.parts){
    const {d,arm,fore,hand,leg,boot}=limb;
    const shoulder=new V(.005,.321,.137*d).applyQuaternion(this.body.quaternion).add(this.body.position);
-   const roll=(d>0?-.06:.145)+(.24+beside*(d>0?.37:.17))*Math.sin(spin+(d>0?0:1.75));
+   // Wrists pronate with the stroke while the thin shaft rolls in the
+   // palms. Reversing travel reverses both hands at the same instant.
+   const free=(.24+beside*(d>0?.37:.17))*Math.sin(spin+(d>0?0:1.75));
+   const roll=(d>0?-.06:.145)+free*(1-steel)+(d>0?.58:.41)*stroke*steel;
    hand.quaternion.setFromUnitVectors(X,axis).multiply(new THREE.Quaternion().setFromAxisAngle(X,roll));
    const wristLocal=new V(-.01,-.055,.024*d).applyQuaternion(hand.quaternion);
    const start=mouth.clone().add(wristLocal).sub(shoulder);
@@ -81094,7 +81255,7 @@ class Collection{
   $('compare').onclick=()=>{this.lifted=0;this.solo=!this.solo;this.sync()};
  }
  clear(){
-  this.lifted=0;this.pending=null;this.sets=[];this.mode=3;this.parts=[];this.index=0;this.history=[];this.own=[];this.solo=false;this.menu='';
+  this.slot=null;this.lifted=0;this.pending=null;this.sets=[];this.mode=3;this.parts=[];this.index=0;this.history=[];this.own=[];this.solo=false;this.menu='';
   this.boxes=[];this.activeDrag=null;this.lastDraw='';this.tool='move';this.join=false;this.material=0
  }
  get current(){return this.parts[this.index]}
@@ -81131,7 +81292,7 @@ class Collection{
  undo(){let h=this.history.pop();if(!h)return;this.lifted=0;this.parts=h.parts;this.index=h.index;this.solo=false;
   if(!this.parts.length&&stage()==='window'&&!this.menu){sketch.open();return}
   this.sync()}
- stash(){this.sets[this.mode]={parts:this.parts,index:this.index,history:this.history}}
+ stash(){if(this.slot!=null)this.sets[this.slot]={parts:this.parts,index:this.index,history:this.history,mode:this.mode}}
  start(k){
   if(!desk.art.gl){modal('graphics');return}
   this.lifted=0;this.stash();this.mode=k;Object.assign(this,this.sets[k]||compose(k));
@@ -81173,7 +81334,7 @@ class Collection{
    if(i>=0){
     this.index=i;this.remember();const old=this.current;
     this.parts[i]={...old,s:{...s},atlas:copyPiece(part).atlas,own:true,number:part.number};
-    this.solo=false;this.tool='move';walk=s.walk=target.walk;this.sync();sketch.returned();return
+    this.solo=false;this.tool='move';walk=s.walk=target.walk;this.sync();if(target.returnLight){studioStudy.returned(target);return}sketch.returned();return
    }
   }
   if(!target){this.add(part);return}
@@ -81249,6 +81410,9 @@ class Collection{
   if(!p||stage()!=='window')return;
   const many=this.parts.length>1,roots=this.parts.filter(isRoot),i=roots.indexOf(p);
   const outer=isCover(p);
+  const raised=outer&&p.s.form===0&&this.wraps(p)&&!this.solo;
+  $('raiseControl').hidden=!raised;
+  if(raised){label('raiseText',say('Crown','罩顶'));$('crownLift').value=p.crownLift||0;label('liftAmount','+'+(p.crownLift||0)+'%');info('crownLift',say('Raise the Bell without moving the colour','升高钟罩，保留色带高度'))}
   const first=roots[0];
   if(first?.role==='suspended'){first.role='stack';first.rise=0}
   const title=formName(p);
@@ -81356,7 +81520,7 @@ class Collection{
   // Covers have no stack weight. Each successive one encloses the
   // completed previous surface, including off-axis buds and nested glass.
   let contents=core;
-  for(const a of outer){fitCover(a,contents);contents=[a]}
+  for(const a of outer){fitCover(a,contents);if(contents.length&&a.it.s.form===0){a.crownScale=1+(a.it.crownLift||0)/100;a.l*=a.crownScale}contents=[a]}
   let low=0;
   for(let a of geo){
    low=Math.min(low,a.b);top=Math.max(top,a.b+a.l);broad=Math.max(broad,Math.abs(a.restX??a.x)+(a.travel||0)+a.r*1.1)
@@ -81700,7 +81864,30 @@ class Studio3D{
  }
  reset(){
   this.site='pool';this.travel=1;this.at='pool';this.demand='pool';this.moving=false;
-  this.focus=0;this.view=0;this.orbit=0;this.zroll=0;this.skip=true;this.desired=null;
+  this.focus=0;this.view=0;this.orbit=0;this.skip=true;this.desired=null;
+  this.lastShape=null;this.rollLimit=.182;this.releaseRoll();
+ }
+ releaseRoll(){
+  this.rollZ=0;this.rollSign=1;this.lastTurn=0;this.rollStep=null;this.contactRadius=0
+ }
+ steelTurn(dt,turn,manual){
+  // a positive turn about the pipe's +X axis moves the glass towards +Z.
+  // Limit angular speed before simulation so hands, heat, audio and the
+  // rendered surface agree on how much rolling actually occurred.
+  if(manual||this.lastTurn*turn<0)this.rollSign=1;
+  this.lastTurn=turn;
+  if(!dt||!turn)return 0;
+  const r=Math.max(.014,this.contactRadius||this.wall.radius);
+  let direction=Math.sign(turn)*this.rollSign;
+  let room=this.rollLimit-direction*this.rollZ;
+  if(!manual&&room<.0005){
+   this.rollSign*=-1;direction*=-1;
+   room=this.rollLimit-direction*this.rollZ
+  }
+  // Direct strokes stop at arm's reach. Assisted strokes slow into a
+  // return, with the keys still able to reverse the stroke at any point.
+  const speed=Math.min(Math.abs(turn)*tau*r,.46,room/dt,manual?Infinity:Math.sqrt(4.6*room));
+  return direction*speed/(tau*r)
  }
  resize(){
   let w=innerWidth,h=innerHeight;
@@ -81761,6 +81948,11 @@ class Studio3D{
   if(A==='shape'){
    i.air=i.air&&available&&goal==='home';i.reheat=available&&goal==='fire';i.marver=available&&goal==='table';
    i.action=i.action&&available&&goal==='home';
+   if(this.site!=='table')this.releaseRoll();
+   if(i.marver&&dt){
+    i.turn=this.steelTurn(dt,i.turn,i.manualRoll);
+    this.rollStep={spin:s.spin,radius:this.contactRadius||this.wall.radius}
+   }
   }
   if(!available&&A!=='shape')return 0;
   return dt;
@@ -81807,19 +81999,30 @@ class Studio3D{
     let low=Infinity;
     for(let i=0;i<v.length;i+=3){
      const py=v[i]*sn+v[i+1]*cs;
-     if(py<low){low=py;this.contactX=v[i]*cs-v[i+1]*sn;this.contactZ=v[i+2]}
+     if(py<low){
+      low=py;this.contactX=v[i]*cs-v[i+1]*sn;this.contactZ=v[i+2];
+      this.contactRadius=Math.max(.014,-v[i+1])
+     }
     }
     ty=.9-low;
    }
    y=lerp(y,ty,h);
    x=lerp(x,.19-len*.5,h);
-   const lateral=S==='colour'?-Math.cos(s.progress*Math.PI*5)*.084:Math.sin(turn*.5)*Math.min(.198,r*1.35);
+   // Integrate the signed arc with the measured support radius at both
+   // ends of the step. A second render of this pose adds no displacement.
+   if(S==='shape'&&this.rollStep){
+    const radius=(this.rollStep.radius+this.contactRadius)*.5;
+    this.rollZ=clamp(this.rollZ+radius*(turn-this.rollStep.spin),-this.rollLimit,this.rollLimit);
+    this.rollStep=null
+   }
+   const lateral=S==='colour'?-Math.cos(s.progress*Math.PI*5)*.084:(this.rollZ||0);
    z=(1.28+lateral)*h;
   }
   const tip=this.tip,mouth=this.mouth;
   tip.set(x,y,z);mouth.set(x-Math.sqrt(1.65**2-(mh-y)**2),mh,z);
   this.rig.position.copy(tip);this.rig.rotation.z=Math.asin((y-mh)/1.65);this.shaft.rotation.x=turn;
   this.maker.pose({floorZ:toward==='table'?1.28*h:mouth.z,mouth:mouth.clone(),tip:tip.clone(),spin:turn,beside,blow:s.flowing?s.pressure:0,
+   steel:S==='shape'&&toward==='table'?smooth((w-.6)/.4):0,stroke:(this.rollZ||0)/this.rollLimit||0,
    move:this.moving?Math.sin(w*Math.PI):0,effort:clamp(.17+Math.abs(s.sagY)*.18+s.pressure*.55),time:this.clock});
   const center=new THREE.Vector3(len*.5,0,0).applyQuaternion(this.rig.quaternion).add(tip);
   this.radiant.position.copy(center);this.radiant.position.y-=r*.28;
@@ -81850,23 +82053,24 @@ class Studio3D{
    this.cam.lookAt(this.aim);this.cam.updateMatrixWorld();this.shop.marver.visible=true;
    this.focus=1; this.skip=true;return
   }
-  const colour=S==='colour',bench=S==='shape';
+  const colour=S==='colour',bubble=S==='bubble';
   const dipping=this.site==='pool'||this.site==='fire';
   const near=dipping?smooth(this.travel):0;
   const A=this.mouth.clone();
   let focus=S==='colour'?1:S==='block'&&this.at==='home'?1:S==='gather'?.12:0;
   if(this.view===1)focus=1;
   if(this.view===2)focus=0;
-  this.focus=lerp(this.focus,focus,(this.skip||reduced.matches)?1:1-Math.exp(-7*dt));
+  this.focus=lerp(this.focus,focus,(this.skip||reduced.matches||bubble&&this.view===0)?1:1-Math.exp(-7*dt));
   const table=this.site==='table'?smooth(this.travel):0;
   const f=this.focus,R=this.wall.radius;
   // Workshop framing keeps mouth, two hands and glass together. Detail tracks the glass in space.
-  const sceneWidth=ratio<.94?2.71:3.56;
-  const dist=Math.max(2.48,sceneWidth/(.656*ratio));
-  const aim=A.clone().lerp(c,this.tall?.46:.51);
+  const sceneWidth=bubble?2.47:ratio<.94?2.71:3.56;
+  const dist=Math.max(bubble?1.93:2.48,sceneWidth/(.656*ratio));
+  const aim=A.clone().lerp(c,bubble&&this.view===0?.549:bubble?.435:this.tall?.46:.51);
   aim.y=lerp(1.21,(c.y+A.y)/2,.81);aim.y-=ratio<1?.26:.15;
+  if(bubble)aim.y=1.385-Math.min(.30,.041*dist)+.08*smooth((ratio-1.58)/.36);
   aim.y-=this.site==='table'?this.travel*.08:0;
-  let yaw=.06+.04*s.size*(1-near)-near*(this.site==='pool'?1.086:.816)+this.orbit*(1-near*.87);
+  let yaw=(bubble&&this.view===0?.70:.06)+.04*s.size*(1-near)-near*(this.site==='pool'?1.086:.816)+this.orbit*(1-near*.87);
   let elev=.104+.18*near+(this.site==='table'?this.travel*.14:0);
   if(this.site==='pool')elev-=.068*near;
   const orbit=(yaw,el,L)=>new T.Vector3(Math.sin(yaw)*Math.cos(el),Math.sin(el),Math.cos(yaw)*Math.cos(el)).multiplyScalar(L);
@@ -81880,11 +82084,14 @@ class Studio3D{
   // behind the contact patch. A short reach still exposes the support.
   if(table>0){
    const zoom=colour?f:this.view===2?0:this.view===1?1:.57;
-   const nearDist=Math.max(7.7*R,5.25*R/ratio,2.08*this.wall.long/ratio);
+   // The detail lens covers the full return stroke, including on a phone.
+   const steelWidth=1.64*this.wall.long+2.4*R+.49;
+   const nearDist=Math.max(7.7*R,5.25*R/ratio,2.08*this.wall.long/ratio,colour?0:Math.max(1.04,1.1/ratio,steelWidth/ratio));
    const look=c.clone();look.x-=lerp(.545,0,zoom);
    look.y-=lerp(.105,R*.19,zoom);look.z+=lerp(0,.028,zoom);
    if(colour)look.z=lerp(look.z,1.29,zoom*.85);
-   const v=orbit(.16+this.orbit*.48,lerp(.36,colour?.60:.48,zoom),lerp(Math.max(2.29,2.38/(ratio*.65)),nearDist,zoom));
+   else look.z=1.28;
+   const v=orbit((colour?.16:-.54)+this.orbit*.48,lerp(.36,colour?.60:.48,zoom),lerp(Math.max(2.29,2.38/(ratio*.65)),nearDist,zoom));
    this.aim.lerp(look,table);this.cam.position.lerp(look.add(v),table)
   }
   this.cam.lookAt(this.aim);
@@ -81896,6 +82103,15 @@ class Studio3D{
   let p=new THREE.Vector3(this.wall.long*t,0,0).applyQuaternion(this.rig.quaternion).add(this.tip).project(this.cam);
   return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2}
  }
+ captureShape(){
+  // The cold-shop transition starts on the last visible hot axis. Measure
+  // its endpoints and radius in CSS pixels, including zoom and orbit.
+  const start=this.project(0),end=this.project(1),dx=end.x-start.x,dy=end.y-start.y;
+  const centre=this.wall.long*.5;
+  const p=new THREE.Vector3(centre,0,0).applyQuaternion(this.rig.quaternion).add(this.tip).applyMatrix4(this.cam.matrixWorldInverse);
+  const radius=this.wall.radius*this.cam.projectionMatrix.elements[5]*innerHeight/(-2*p.z);
+  this.lastShape={start,end,cx:(start.x+end.x)/2,cy:(start.y+end.y)/2,angle:Math.atan2(dy,dx),length:Math.hypot(dx,dy),radius}
+ }
  pickX(x){
   let f=this.project(0).x,c=this.project(1).x;
   if(c<=f)return clamp((x-f)/(c-f));
@@ -81906,6 +82122,7 @@ class Studio3D{
  render(s,dt,i){
   this.clock+=dt;this.wall.reshape(s);
   this.camera(s,this.pose(s),dt);
+  if(s.stage==='shape')this.captureShape();
   this.colourTable.render(s,i,this.clock,dt);
   this.out.render(this.world,this.cam);
  }
@@ -82308,7 +82525,7 @@ varying float cap;
 uniform sampler2D surface,band,previous,belt;
 uniform vec2 dimensions,ramp;
 uniform vec4 foot,tip;
-uniform float profileId,frost,kind,dose,breadth,wall,seedling,historyLayer;
+uniform float profileId,frost,crownScale,kind,dose,breadth,wall,seedling,historyLayer;
 uniform vec2 joints;
 float unit(float v){return clamp(v,0.,1.);}
 float square(float v){return v*v;}
@@ -82362,7 +82579,7 @@ void main(){
  float shape=4.*h*(1.-h);
  float flow=body*.023+cord*.006+.024*(pool-.5);
  float m=clamp(ramp.y,.015,.985);
- float v=unit(h+shape*flow);
+ float v=unit(h*crownScale+shape*flow);
  float t=smoothstep(.015,.985,v*(1.-m)/(m*(1.-v)+v*(1.-m)));
  float layer=noiseAt(p*vec2(2.7,1.35)+pool*1.35+body*.23)+.036*cord+.01*fine;
  float vein=peak(layer-.63,.027)+.5*peak(layer-.25,.017);
@@ -82374,7 +82591,7 @@ void main(){
  }
  float a=mix(foot.a,tip.a,t);
  vec3 hue=sqrt(mix(foot.rgb*foot.rgb,tip.rgb*tip.rgb,t*tip.a/max(.0001,a)));
- vec4 grain=texture2D(band,vec2(unit(h+flow*.81),.5));
+ vec4 grain=texture2D(band,vec2(unit(h*crownScale+flow*.81),.5));
  float load=unit(grain.a*(.75+.46*dose));
  float strength=unit(ramp.x*a);
  float fog=unit(ground+(.20*opal+.04*marbled+.075*mineral)*(1.-clean));
@@ -82582,7 +82799,7 @@ class Daylight{
   if(!mesh){
    const props={dimensions:new T.Vector2(),ramp:new T.Vector2(),joints:new T.Vector2(),foot:new T.Vector4(),tip:new T.Vector4(),
     surface:null,belt:null,band:viewTexture(s.frit.lookup(s.stretch),256,1),previous:null,
-    profileId:s.form,kind:s.material,dose:s.density,breadth:0,wall:isCover(p)?1+s.form:0,frost:0,seedling:(s.spin%tau)*.42+.15*(s.form+1),historyLayer:0};
+    profileId:s.form,crownScale:1,kind:s.material,dose:s.density,breadth:0,wall:isCover(p)?1+s.form:0,frost:0,seedling:(s.spin%tau)*.42+.15*(s.form+1),historyLayer:0};
    const mat=new T.ShaderMaterial({
     uniforms:Object.fromEntries(Object.entries(props).map(([k,value])=>[k,{value}])),
     vertexShader:daylightVertex,fragmentShader:daylightFragment,blending:T.NoBlending
@@ -82592,7 +82809,7 @@ class Daylight{
   const u=mesh.material.uniforms,t=s.tint;
   const colour=(out,c)=>out.value.set((c>>16&255)/255,(c>>8&255)/255,(c&255)/255,c==null?0:1);
   colour(u.foot,t?.foot);colour(u.tip,t?.crown);u.ramp.value.set(t?.strength??0,t?.midpoint??.5);
-  u.frost.value=s.veil||0;u.kind.value=s.material;
+  u.crownScale.value=a.crownScale||1;u.frost.value=s.veil||0;u.kind.value=s.material;
   const map=(name,data,width,height)=>{
    const old=u[name].value;
    if(!data){if(old&&old!==this.empty)old.dispose();u[name].value=this.empty}
@@ -82610,17 +82827,10 @@ class Daylight{
   this.cache.delete(mesh.userData.id);mesh.geometry.dispose();mesh.material.dispose()
  }
  // Geometry and offsets never change under a rotation, even if a cover is lifted.
- arrange(w,h,save){
-  const T=THREE,items=collection.solo?[collection.current]:collection.parts;
+ measure(w,h,save,view){
+  const T=THREE,items=view.solo?[view.parts[view.index]]:view.parts;
   const roots=collection.layout(w,h,save,items,0),boxes=roots.flatMap(a=>[a,...a.kids]);
-  const ids=new Set(items.map(p=>p.id));
-  for(let [id,mesh] of this.cache)if(!ids.has(id))this.release(mesh);
   const pi=turntable.pitch,yaw=turntable.yaw,si=Math.sin(pi),co=Math.cos(pi);
-  const tall=w<=820&&h>540,wide=!save&&turntable.focused;
-  const ceiling=save?.085*h:wide?Math.min(86,h*.15):tall?$('tools').getBoundingClientRect().bottom+10:Math.min(74,.128*h);
-  const base=save?h*.872:wide?h-Math.min(84,h*.165):$('footer').getBoundingClientRect().top-(tall?12:8);
-  const height=Math.max(46,base-ceiling);
-  const limit=save||wide?w*.425:tall?w*.42:Math.max(.145*w,w*.5-$('tools').getBoundingClientRect().right-25);
   let rad=0,top=-Infinity,bottom=Infinity;
   for(const a of boxes){
    // Signed depth for suspended and inset pieces replaces their former lateral slide.
@@ -82631,6 +82841,34 @@ class Daylight{
    top=Math.max(top,-a.cy*co+.5*a.l*co+side*Math.abs(si));
    bottom=Math.min(bottom,-a.cy*co-.5*a.l*co-side*Math.abs(si));
   }
+
+  const unit=roots[0].factor,origin=-(roots[0].cy+.5*roots[0].l)*co;
+  return {items,roots,boxes,view,pi,yaw,si,co,unit,origin,top:(top-origin)/unit,bottom:(bottom-origin)/unit,rad:rad/unit}
+ }
+ pair(c,w,h,exporting=false){
+  const half=w/2,a=this.measure(half,h,true,studioStudy.meta.before),b=this.measure(half,h,true,collection);
+  const span={top:Math.max(a.top,b.top),bottom:Math.min(a.bottom,b.bottom),rad:Math.max(a.rad,b.rad)};
+  this.altCache??=new Map();
+  const main=this.cache;
+  try{
+   this.cache=this.altCache;
+   this.render(c,half,h,true,{data:a,span,exporting})
+  }finally{this.cache=main}
+  c.save();c.translate(half,0);
+  try{this.render(c,half,h,true,{data:b,span,exporting})}finally{c.restore()}
+ }
+ arrange(w,h,save,packet=null){
+  const T=THREE,data=packet?.data||this.measure(w,h,save,collection),span=packet?.span||data;
+  const {items,roots,boxes,view,pi,yaw,si,co,unit,origin}=data;
+  const top=span.top*unit+origin,bottom=span.bottom*unit+origin,rad=span.rad*unit;
+  const exercise=packet?!packet.exporting:!save&&studioStudy.guided;
+  const ids=new Set(items.map(p=>p.id));
+  for(let [id,mesh] of this.cache)if(!ids.has(id))this.release(mesh);
+  const tall=w<=820&&h>540,wide=!save&&turntable.focused;
+  const ceiling=exercise?Math.min(studioStudy.paired?103:studioStudy.page==='look'&&w<=900&&h>540?98:75,h*.21):save?.085*h:wide?Math.min(86,h*.15):tall?$('tools').getBoundingClientRect().bottom+10:Math.min(74,.128*h);
+  const base=exercise?$('promptShelf').getBoundingClientRect().top-10:save?h*.872:wide?h-Math.min(84,h*.165):$('footer').getBoundingClientRect().top-(tall?12:8);
+  const height=Math.max(46,base-ceiling);
+  const limit=exercise||save||wide?w*.425:tall?w*.42:Math.max(.145*w,w*.5-$('tools').getBoundingClientRect().right-25);
   const fit=Math.min(height/Math.max(1,top-bottom),limit/Math.max(1,rad));
   const center=(base+ceiling)*.5;
   const pivot=-(top+bottom)*.5/co;
@@ -82646,7 +82884,7 @@ class Daylight{
    const j=roots.indexOf(a),below=roots[j-1],above=roots[j+1];
    const joins=mesh.material.uniforms.joints.value;
    joins.set(j>0&&below&&!a.flip&&!isCover(p)?1:0,j>=0&&above&&!isCover(above.it)&&!above.flip?1:0);
-   if(p.id===collection.lifted)continue;
+   if(p.id===view.lifted)continue;
    visible.push(a);
    if(isCover(p))levels.push([a]);
    else if(p.host&&items.length>1){
@@ -82664,13 +82902,14 @@ class Daylight{
   if(!save){this.frame=frame;collection.boxes=boxes}
   return frame
  }
- render(c,w,h,save=false){
+ render(c,w,h,save=false,packet=null){
   const {r,camera:cam}=this;
-  const frame=this.arrange(w,h,save);if(!frame){c.clearRect(0,0,w,h);return}
+  const frame=this.arrange(w,h,save,packet);if(!frame){c.clearRect(0,0,w,h);return}
   const {levels,center,cw,ch,base,si}=frame;
   const moving=auto||pointer||keys.size;
-  const dpi=save?1:Math.min(desk.dpr,moving?1.25:2);
-  const aa=Math.min(2560/Math.max(cw,ch),save?1.34:moving?Math.max(1.15,dpi):Math.max(1.75,dpi));
+  const photo=save&&(!packet||packet.exporting);
+  const dpi=photo?1:Math.min(desk.dpr,moving?1.25:2);
+  const aa=Math.min(2560/Math.max(cw,ch),photo?1.34:moving?Math.max(1.15,dpi):Math.max(1.75,dpi));
   const nx=Math.max(4,Math.ceil(cw*aa)),ny=Math.max(4,Math.ceil(ch*aa));
   const pw=Math.ceil(w*dpi),ph=Math.ceil(h*dpi);
   if(r.domElement.width!==pw||r.domElement.height!==ph)r.setSize(pw,ph,false);
@@ -82695,7 +82934,7 @@ class Daylight{
   k.base.value.copy(base);k.incline.value=Math.abs(si);
   r.render(this.full,cam);
   c.drawImage(r.domElement,0,0,w,h);
-  if(save){collection.lastDraw='';this.arrange(desk.W,desk.H,false);return}
+  if(save){if(!packet){collection.lastDraw='';this.arrange(desk.W,desk.H,false)}return}
   if(!turntable.focused&&!turntable.rotate&&!auto&&collection.box&&collection.parts.length>1&&!collection.solo&&!collection.lifted){
    const b=collection.box;
    c.save();c.translate(w*.5+cw*.434,b.cy);
@@ -82717,7 +82956,7 @@ class Daylight{
     if(Math.hypot(q.x-coldShift(p.s,v,p.s.spin%tau),q.z)<.91*sectionOf(p.s,v))continue
    }
    const spot={x:hit.uv.x,y:1-v,valid:true,shift:0,stretch:1,radius:sectionOf(p.s,v),a};
-   if(only)return spot;
+
    // Use the same frosted/polished patch as the fragment under the pointer.
    const map=p.atlas,phi=spot.x*tau;
    const xy=hit.object.worldToLocal(hit.point.clone());
@@ -82727,7 +82966,7 @@ class Daylight{
    const belt=i=>read(map.belt,768,spot.x,i);
    const polished=Math.max(old(1)*(1-belt(0)),belt(1));
    const haze=Math.max(p.s.veil||0,old(0),belt(0))*(1-polished);
-   if(haze>.82)return spot;
+   spot.haze=haze;if(only||haze>.82)return spot;
    if(!isCover(p)){
     if(collection.current?.host===p.id&&collection.current.role!=='bud'){
      const child=hits.find(e=>e.object.userData.id===collection.current.id);
@@ -82745,6 +82984,229 @@ function sampleSurface(state,box,pt){
  if(editing()&&daylight)return daylight.pick(pt,collection.current)||{valid:false};
  return onWall(state,box,pt,editing()?walk*.78:0)
 }
+</script>
+<script>// Still Warm study format 1. A saved study contains cold, editable glass only.
+// We rebuild render caches, colour bins and object identities locally.
+const Folio=(()=>{
+ const maxBytes=32*1024*1024,format='Still Warm',version=1;
+ const check=ok=>{if(!ok)throw new Error('Invalid or unsupported Still Warm study')};
+ const object=(o,keys)=>{
+  check(o&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype);
+  check(Object.keys(o).every(k=>keys.includes(k)))
+ };
+ function range(n,lo,hi){
+  check(Number.isFinite(n)&&n>=lo&&n<=hi);return n
+ }
+ function int(n,lo,hi){check(Number.isSafeInteger(n));return range(n,lo,hi)}
+ function array(a,lo,hi=lo){check(Array.isArray(a));int(a.length,lo,hi);return a}
+ function bool(v){check(typeof v==='boolean');return v}
+ function text(v,max){
+  check(typeof v==='string'&&v.length<=max);
+  // Titles and notes are always rendered using textContent or field values.
+  check(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v));
+  return v
+ }
+ function checkSize(v){
+  check(typeof v==='string'&&v.length<=maxBytes);
+  if(v.length>maxBytes/3)check(new TextEncoder().encode(v).length<=maxBytes)
+ }
+ // The byte limit leaves room for large surface maps. A document that size
+ // filled with nested arrays instead could exhaust memory during JSON.parse.
+ function checkStructure(raw){
+  let depth=0,tokens=0,inside=false;
+  for(let i=0;i<raw.length;i++){
+   const c=raw.charCodeAt(i);
+   if(inside){
+    if(c===92)i++;
+    else if(c===34)inside=false
+   }else if(c===34)inside=true;
+   else if(c===91||c===123){check(++depth<=12);tokens++}
+   else if(c===93||c===125)depth--;
+   else if(c===44)tokens++;
+   if(tokens>600000)check(false)
+  }
+ }
+ function rgb(n){return int(n,0,0xffffff)}
+ function numbers(src,out,rules,required=false){
+  for(const [k,bounds] of Object.entries(rules)){
+   if(required||src[k]!==undefined)out[k]=range(src[k],...bounds)
+  }
+ }
+ // Empty maps are common. Skip them, and give an unpainted surface its own
+ // fresh buffer when it is opened. Never attach an imported object to the DOM.
+ function mapBytes(data,length,op){
+  if(op==='open'){
+   if(data===null)return new Uint8Array(length);
+   check(typeof data==='string'&&data.length===4*Math.ceil(length/3));
+   const raw=atob(data);check(raw.length===length);
+   const m=new Uint8Array(length);
+   for(let k=0;k<length;k++)m[k]=raw.charCodeAt(k);
+   return m
+  }
+  check(data instanceof Uint8Array&&data.length===length);
+  if(op==='clone')return data.slice();
+  if(!data.some(x=>x!==0))return null;
+  const chunks=[];
+  for(let i=0;i<data.length;i+=16384)chunks.push(String.fromCharCode(...data.subarray(i,i+16384)));
+  return btoa(chunks.join(''))
+ }
+ function surface(a,s,op){
+  if(op==='open')object(a,['area','map','belt','point','tool']);
+  const out=op==='save'?{}:new Surface();
+  out.area=array(a.area,2).map(n=>range(n,0,1e8));
+  out.map=mapBytes(a.map,236*320*4,op);
+  if(a.belt!==undefined)out.belt=mapBytes(a.belt,768*320*4,op);
+  out.tool=range(a.tool,.1,1);
+  if(a.point!==undefined){
+   object(a.point,['x','y']);
+   out.point={x:range(a.point.x,-4,4),y:range(a.point.y,-1,1)}
+  }
+  if(op!=='save'){
+   out.form=s.form;
+   if(s.profile)out.profile=s.profile;
+   out.dirty=true
+  }
+  return out
+ }
+ // Record actual RGB values. A colour picked by the player may not exist in
+ // the palette of another browser. Keep new swatches pending until validation.
+ function layers(source,ctx){
+  const {op}=ctx,rows=[];
+  if(op==='open')array(source,1,32);
+  else{
+   for(let f=source;f;f=f.under){
+    check(rows.length<32);
+    rows.unshift(array(f.deposits,0,16384))
+   }
+   check(rows.length>0)
+  }
+  const result=[];
+  let frit=null;
+  for(const layer of op==='open'?source:rows){
+   array(layer,0,16384);
+   ctx.count+=layer.length;check(ctx.count<=100000);
+   const packed=[];
+   if(op!=='save')frit=new Frit(frit);
+   for(const entry of layer){
+    let x,k,n,z;
+    if(op==='open'){
+     [x,k,n,z]=array(entry,4);
+     rgb(k);
+     if(!ctx.colours.has(k)){
+      check(ctx.extra.length<512);
+      const name='#'+k.toString(16).padStart(6,'0');
+      ctx.colours.set(k,Pigments.length+ctx.extra.length);
+      ctx.extra.push([name,name,k])
+     }
+     k=ctx.colours.get(k)
+    }else{
+     ({x,k,n,z}=entry);int(k,0,Pigments.length-1)
+    }
+    range(x,0,1);range(z,-.05,.05);int(n,1,30);
+    if(op==='save'){
+     const colour=rgb(Pigments[k][2]);
+     ctx.colours.add(colour);check(ctx.colours.size<=512);
+     packed.push([x,colour,n,z])
+    }else{
+     const total=frit.total;
+     frit.put(x,k,n,z);
+     check(frit.total===total+n)
+    }
+   }
+   if(op==='save')result.push(packed)
+  }
+  return op==='save'?result:frit
+ }
+ const glassFields={
+  size:[0,1],spin:[-1e9,1e9],sagX:[-2,2],sagY:[-2,2],lobe:[0,1],lobeAngle:[-Math.PI,Math.PI],
+  roundness:[0,1],draw:[0,1],position:[0,1],width:[0,1],stretch:[0,1],density:[0,1],band:[0,1],veil:[0,1]
+ };
+ function glass(s,ctx){
+  if(ctx.op==='open')object(s,[...Object.keys(glassFields),'form','material','profile','aspect','tint','frit']);
+  const out=ctx.op==='save'?{}:new Shop();
+  if(ctx.op!=='save'){out.heat=0;out._enter('window')}
+  out.form=int(s.form,0,Forms.length-1);
+  out.material=int(s.material,0,Materials.length-1);
+  numbers(s,out,glassFields,true);
+  if(s.aspect!==undefined)out.aspect=s.aspect===0?0:range(s.aspect,.4,5);
+  if(s.profile!=null)out.profile=array(s.profile,64).map((n,i)=>range(n,i===63?0:.001,1.1));
+  if(s.tint!=null){
+   object(s.tint,['foot','crown','midpoint','strength']);
+   const {foot,crown,midpoint,strength}=s.tint;
+   out.tint={foot:foot===null?null:rgb(foot),crown:crown===null?null:rgb(crown),
+    midpoint:range(midpoint,.01,.99),strength:range(strength,0,1)}
+  }
+  out.frit=layers(s.frit,ctx);
+  return out
+ }
+ const position={x:[-.85,.85],scale:[.1,1.75],space:[0,45],rise:[0,100]};
+ const extras={stackScale:[.1,1.75],innerScale:[.1,1.75],crownLift:[0,45]};
+ function piece(p,ctx){
+  if(ctx.op==='open')object(p,['id','host','role','own','number','drawn','label','fit','s','atlas',...Object.keys(position),...Object.keys(extras)]);
+  const q={id:int(p.id,1,2147483647),host:int(p.host,0,2147483647),own:bool(p.own),role:p.role};
+  check(roles.includes(q.role));
+  numbers(p,q,position,true);numbers(p,q,extras);
+  if(p.drawn!==undefined)q.drawn=bool(p.drawn);
+  if(p.number!==undefined)q.number=int(p.number,1,2147483647);
+  if(p.label!==undefined){
+   const [en,cn]=array(p.label,2);
+   check((en==='Bowl'&&cn==='碗形')||(en==='Dome'&&cn==='穹顶'));
+   q.label=[en,cn]
+  }
+  if(p.fit!==undefined){
+   object(p.fit,['radius','aspect']);
+   q.fit={radius:range(p.fit.radius,.5,1.5),aspect:range(p.fit.aspect,.2,7)}
+  }
+  q.s=glass(p.s,ctx);q.atlas=surface(p.atlas,q.s,ctx.op);
+  check(isCover(q)===(q.role==='outer'));
+  check(!!q.host===['hang','inside','bud'].includes(q.role));
+  return q
+ }
+ function view(v,ctx){
+  if(ctx.op==='open')object(v,['mode','parts','index','yaw','pitch','solo','lifted']);
+  const parts=array(v.parts,1,32).map(p=>piece(p,ctx));
+  const index=int(v.index,0,parts.length-1),mode=int(v.mode,3,11);
+  const yaw=range(v.yaw,-2*Math.PI,2*Math.PI),pitch=range(v.pitch,-.43,.74);
+  const solo=bool(v.solo),lifted=int(v.lifted,0,2147483647);
+  const byId=new Map(parts.map(p=>[p.id,p]));
+  check(byId.size===parts.length);
+  for(const p of parts)if(p.host){
+   const parent=byId.get(p.host);
+   check(parent&&!parent.host&&!isCover(parent))
+  }
+  if(lifted)check(!solo&&parts.length>1&&byId.has(lifted)&&isCover(byId.get(lifted)));
+  return {mode,parts,index,yaw,pitch,solo,lifted}
+ }
+ function study(d,op){
+  const ctx={op,count:0,extra:[],colours:op==='save'?new Set():new Map(Pigments.map((p,i)=>[p[2],i]))};
+  const title=text(d.title,160),note=text(d.note,4000);
+  const current=view(d.current,ctx),before=d.before===null?null:view(d.before,ctx);
+  if(op==='open'){
+   // Both takes share the same identity table but no editable instances.
+   // Commit to session state only after both took the complete validation path.
+   const ids=new Map([[0,0]]);
+   for(const v of [current,before])if(v){
+    for(const p of v.parts)if(!ids.has(p.id))ids.set(p.id,++serial);
+    for(const p of v.parts){p.id=ids.get(p.id);p.host=ids.get(p.host)}
+    v.lifted=ids.get(v.lifted)
+   }
+   Pigments.push(...ctx.extra)
+  }
+  return {current,before,note,title}
+ }
+ function encode(d){
+  const raw=JSON.stringify({format,version,...study(d,'save')});
+  checkSize(raw);return raw
+ }
+ function decode(raw){
+  checkSize(raw);checkStructure(raw);
+  const d=JSON.parse(raw);
+  object(d,['format','version','current','before','note','title']);
+  check(d.format===format&&d.version===version);
+  return study(d,'open')
+ }
+ return Object.freeze({encode,decode,maxBytes,clone:v=>view(v,{op:'clone',count:0})})
+})();
 </script>
 <script>'use strict';
 const isHot=o=>['gather','block','bubble','spread','colour','case','shape'].includes(o.stage);
@@ -82881,7 +83343,8 @@ function hud(){
  $('touchup').hidden=!isSurface()&&A!=='window';$('sample').hidden=!['colour','spread'].includes(A);$('tools').hidden=A!=='window';
  if(A==='intro'){$('aim').hidden=true;return}
  const dust=A==='spread',hot=A==='shape',bub=A==='bubble',sel=A==='colour',frost=A==='frost',end=A==='window',rub=isSurface();
- const moreToBlow=rub&&collection.pending?.sketch&&collection.parts.some(p=>!p.own&&p.id!==collection.pending.id);
+ const compareLight=rub&&collection.pending?.returnLight;
+ const moreToBlow=rub&&!compareLight&&collection.pending?.sketch&&collection.parts.some(p=>!p.own&&p.id!==collection.pending.id);
  const late=s.progress>.5,hard=cold(),lift=s.heating,ready=s.ready,full=s.size>=1;
  let errant=Math.hypot(s.sagY,s.sagX)>.53||s.lobe>.31;
  const view=room.view===1||room.view===0&&['block','colour'].includes(A);
@@ -82923,7 +83386,7 @@ function hud(){
   if(ready){name=say('Where will you stop?','何时停手？');tip=full?say('The wall is thin. Anneal when you are ready.','玻璃壁已经很薄了。准备好就送去退火。'):say('Stop here or stretch the colour with another breath.','可以停下，也可以再吹一口，拉伸色带。')}
   if(ready&&hard&&!full)tip=say('Anneal now, or reheat to keep blowing.','现在可退火，也可回热后继续吹制。');
   if(lift){name=say('Take another heat','回热');tip=s.heat>.86?say('Soft again. Release Reheat to return to the bench.','玻璃已软化。松开“回热”，回到工作位。'):say('Hold Reheat. Keep the glass turning in the heat.','按住“回热”，保持玻璃在炉中转动。')}
-  if(s.marver){name=say('Roll on steel','在钢板上滚动');tip=hard?say('The surface has chilled. Release and reheat.','玻璃表面已冷却。松开并回热。'):say('Keep turning to even the heavy side. The steel chills the skin.','保持转动以修正下垂。钢板会冷却玻璃表面。')}
+  if(s.marver){name=say('Roll on steel','在钢板上滚动');tip=hard?say('The surface has chilled. Release and reheat.','玻璃表面已冷却。松开并回热。'):say('Move left and right to roll, or hold Turn. The steel cools the surface.','左右移动来回滚料，或按住“转动”。钢板会冷却玻璃表面。')}
   if(room.moving){name=room.demand==='fire'?say('To the furnace','移向回热炉'):room.demand==='table'?say('To the marver','移向滚料台'):say('Back to the bench','回到工作位');
    tip=room.demand==='home'?say('Keep turning as the glass comes back.','移回时继续转动。'):say('Keep holding until the pipe reaches its station.','按住不放，直到吹管就位。')}
   kb=say('← →  Turn     Space  Air     G  Reheat     M  Marver     V  View','← →  转动    空格  吹气    G  回热    M  滚料台    V  视角');
@@ -82931,15 +83394,15 @@ function hud(){
  case 'anneal':
   st=say('Annealer','退火炉');
   name=s.progress<.2?say('Off the pipe','脱管'):s.progress<.81?say('Hours pass','数小时后'):say('Finish the rim','修口');
-  tip=s.progress<.2?say('The crew takes the piece to the annealer.','助手把作品送入退火炉。'):s.progress<.81?say('The temperature falls slowly to relieve stress in the wall.','温度缓慢降低，释放玻璃内部应力。'):say('Once cold, the opening is cut and ground flat.','冷却后，切去多余的玻璃，磨平边缘。');break;
+  tip=s.progress<.2?say('The crew separates the glass at the neck and takes it to the annealer.','助手从颈部断开玻璃，送入退火炉。'):s.progress<.81?say('The temperature falls slowly to relieve stress in the wall.','温度缓慢降低，释放玻璃内部应力。'):say('Once cold, the opening is cut and ground flat.','冷却后，切去多余的玻璃，磨平边缘。');break;
  case 'frost':
   st=say('Cold shop','冷加工室');name=say('Frost the surface','渐变喷砂');
-  tip=moreToBlow?say('Drag to cloud the glass or return to the sketch with it clear.','拖动喷砂使玻璃变雾，或保持清澈并返回草图。'):say('Drag to cloud the wall, or take it straight to the window.','拖动喷砂使玻璃变雾，或直接移到窗边。');
+  tip=compareLight?say('Frost the new Bell, or compare it clear against A.','给新钟罩喷砂，或直接用透明钟罩与 A 对照。'):moreToBlow?say('Drag to cloud the glass or return to the sketch with it clear.','拖动喷砂使玻璃变雾，或保持清澈并返回草图。'):say('Drag to cloud the wall, or take it straight to the window.','拖动喷砂使玻璃变雾，或直接移到窗边。');
   action=say('Polish','抛光');break;
  case 'polish':
   st=say('Cold shop','冷加工室');name=say('Polish a passage','局部抛光');
   tip=say('Rub away a patch of frost. Stop at any time.','擦亮一小块雾面。可随时停下。');
-  action=moreToBlow?say('Back to sketch','返回草图'):say('To the window','移至窗边');break;
+  action=compareLight?say('Compare with A','与 A 对照'):moreToBlow?say('Back to sketch','返回草图'):say('To the window','移至窗边');break;
  case 'window':
   st=collection.current?formName(collection.current):say('Daylight','日光');name=say(...Studies[collection.mode]);
   tip=say(...Studies[collection.mode].slice(2));
@@ -82986,7 +83449,7 @@ function hud(){
  $('picker').hidden=!dust; label('formName',bub?say('Bubble','初泡'):say('Size','大小'));
  btn('studies',say('Gallery','作品廊'),end);
  btn('layer',say('Add layer','再套一层'),sel&&ready);
- btn('skip',moreToBlow?say('To sketch','返回草图'):frost?say('To window','移至窗边'):s.frit?.under?say('Keep layers','保留前层'):say('No frit','不用色粒'),dust&&!ready||frost);
+ btn('skip',compareLight?say('Compare with A','与 A 对照'):moreToBlow?say('To sketch','返回草图'):frost?say('To window','移至窗边'):s.frit?.under?say('Keep layers','保留前层'):say('No frit','不用色粒'),dust&&!ready||frost);
  if(dust||sel)label('station',st+'  ·  '+say('Layer ','第 ')+s.frit.layer+(zh?' 层':''));
  btn('sprinkle',say('Pour','撒料'),dust,!ready);btn('sweep',say('Undo','撤销'),dust);
  $('sweep').disabled=!s.frit?.undo.length;
@@ -82998,11 +83461,11 @@ function hud(){
  btn('air',say('Air','吹气'),bub&&!ready||hot&&!full,bub||!hard&&!ready&&!lift&&!s.marver&&!room.moving);
  btn('brush',auto?say('Pause','暂停'):say('Spin','自动转动'),end);
  btn('compare',collection.solo?say('Group','组合'):say('Solo','单件'),end&&collection.parts.length>1);
- btn('photo',say('Save','保存'),end);
+ btn('photo',say('Image','图片'),end);
  btn('next',action,end||(ready&&(!hot||room.at==='home'&&!room.moving)),true);
 }
 function drop(){
- buttons.clear();keys.clear();pointer=null;lastMouse=null;swipe=0;brushAt=null;go=skip=stroke=false;pointerHint=null;$('aim').hidden=true;$('work').style.cursor='';
+ buttons.clear();keys.clear();pointer=null;lastMouse=null;steelDelta=swipe=0;studioStudy.armed=false;if(studioStudy.peek)seePrior(false);brushAt=null;go=skip=stroke=false;pointerHint=null;$('aim').hidden=true;$('work').style.cursor='';
  document.querySelectorAll('.held').forEach(x=>x.classList.remove('held'));
 }
 function transition(){
@@ -83012,7 +83475,7 @@ function transition(){
 function changed(continuing=false){
  if(!continuing)drop();board='';guide=null;lastPour=null;pourTime=0;pourZ=passTime=0;swatchKey='';
  cuts.length=0;stroke=false;desk.atlas.tool=1;brushTip();
- if(s.stage==='spread'||s.stage==='colour'||s.stage==='case'||s.stage==='shape'){room.view=0;room.orbit=0}
+ if(s.stage==='bubble'||s.stage==='spread'||s.stage==='colour'||s.stage==='case'||s.stage==='shape'){room.view=0;room.orbit=0}
  if(stage()==='polish'&&desk.atlas.point&&!matchMedia('(pointer:coarse)').matches){
   const {cx,cy,r,l}=desk.layout(s),pt=desk.atlas.point;
   guide={x:cx+pt.x*r,y:cy+pt.y*l};
@@ -83031,7 +83494,7 @@ function begin(form=0,material=0,plan=null){
  intro=false;audioGate();desk.atlas=new Surface();desk.atlas.form=form;
  if(plan){
   s.tint=plan.s.tint?{...plan.s.tint}:null;s.profile=plan.s.profile||null;s.aspect=plan.s.aspect||0;desk.atlas.profile=s.profile;
-  s.veil=plan.s.veil||0
+  s.veil=collection.pending?.returnLight?0:plan.s.veil||0
  }
  localise();changed()
 }
@@ -83040,12 +83503,12 @@ function advance(){
  if(stage()==='window'){sketch.open();return}
  if(s.ready)go=true
 }
-function audioGate(){snd.mute(muted||paused||document.hidden||intro)}
+function audioGate(){snd.mute(muted||paused||document.hidden||intro||$('folio').open||sketch.active)}
 function modal(mode){
  drop();modalMode=mode;paused=!!mode;audioGate();
  $('modal').hidden=!paused;
- if(!paused){document.activeElement?.blur();$('studio').querySelectorAll('nav,#actions,#cover,#tools,#touchup,#sample,#sight').forEach(e=>e.inert=false);return}
- $('studio').querySelectorAll('nav,#actions,#cover,#tools,#touchup,#sample,#sight').forEach(e=>e.inert=true);
+ if(!paused){document.activeElement?.blur();$('studio').querySelectorAll('nav,#actions,#cover,#tools,#touchup,#sample,#sight,#essay').forEach(e=>e.inert=false);return}
+ $('studio').querySelectorAll('nav,#actions,#cover,#tools,#touchup,#sample,#sight,#essay').forEach(e=>e.inert=true);
  const back=mode==='reset'&&!!collection.pending?.sketch;
  btn('toPaper',say('Back to sketch','返回草图'),back);
  if(mode==='graphics'){
@@ -83054,16 +83517,16 @@ function modal(mode){
  }
  let ask=mode==='reset';
  label('dialogTitle',ask?say('Start over?','重新开始？'):say('Still Warm','余温'));
- $('copy').innerHTML=ask?say('<p>Start over clears every sketch and finished piece.</p>','<p>重新开始将清除全部草图与作品。</p>'):
- say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning the pipe. Drag, hold Turn or use the arrows. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it, suspend it or attach it to the side. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Use the arrow keys to rotate and tilt, Space for continuous rotation, and Front to reset the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Save exports a photograph.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Progress lasts until the page closes.</small>',
- '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和整形时只需转动吹管。拖动、按住“转动”或按方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入、悬挂或侧接，也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。方向键改变视角，空格自动转动，“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。保存照片，或再吹一件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面后进度不保留。</small>');
- if(back)$('copy').innerHTML=say('<p>Back to sketch discards only this attempt. Your drawings and finished pieces stay in place.</p><p>Start over clears every sketch and finished piece.</p>','<p>返回草图只放弃这次尝试，保留草图和已完成的构件。</p><p>重新开始将清除全部草图与作品。</p>');
+ $('copy').innerHTML=ask?say('<p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>'):
+ say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Try one continuous stroke on the frosted Bell. Lift to finish, then turn both versions together. Or choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning the pipe. Drag, hold Turn or use the arrows. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it, suspend it or attach it to the side. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Use the arrow keys to rotate and tilt, Space for continuous rotation, and Front to reset the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Image saves a picture. Select Study to keep a version as A, compare with B and save editable glass and notes. Reopen your file from the gallery.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Download a study before closing the page.</small>',
+ '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>先在钟罩雾面上一笔抛光，松手即完成，再同步旋转两件习作。也可选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和整形时只需转动吹管。拖动、按住“转动”或按方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入、悬挂或侧接，也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。方向键改变视角，空格自动转动，“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。“图片”保存照片。选“习作”保留 A，与 B 对照，保存可编辑的习作和笔记。在作品廊可重新打开文件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面前请下载习作。</small>');
+ if(back)$('copy').innerHTML=say('<p>Back to sketch discards only this attempt. Your drawings and finished pieces stay in place.</p><p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>返回草图只放弃这次尝试，保留草图和已完成的构件。</p><p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>');
  btn('cancel',say('Cancel','取消'),ask);btn('primary',ask?say('Start over','重新开始'):say('Back','返回'),true,true);
  $('close').focus({preventScroll:true})
 }
 $('close').onclick=$('cancel').onclick=()=>modal('');
 $('modal').onclick=e=>{if(e.target===$('modal'))modal('')};
-$('primary').onclick=()=>{let m=modalMode;modal('');if(m==='reset'){collection.clear();intro=true;audioGate();changed()}};
+$('primary').onclick=()=>{let m=modalMode;modal('');if(m==='reset'){studioStudy.clear();collection.clear();intro=true;audioGate();changed()}};
 $('toPaper').onclick=()=>{
   modal('');collection.pending=null;s=blankPiece(0).s;desk.atlas=new Surface();changed();sketch.open()
 };
@@ -83102,14 +83565,21 @@ function save(){
  let out=document.createElement('canvas');out.width=1600;out.height=1800;
  let c=out.getContext('2d');
  daylight??=new Daylight();
- daylight.render(c,1600,1800,true);
+ if(studioStudy.paired){out.width=2400;out.height=1480;daylight.pair(c,2400,1480,true)}else daylight.render(c,1600,1800,true);
  const a=document.createElement('a');a.download='Still-Warm-'+Date.now()+'.png';a.href=out.toDataURL('image/png');a.click();
 }
 $('photo').onclick=save;
 for(let b of document.querySelectorAll('button[data-hold]:not(#brush)')){
+ // A thumb can keep the marver engaged and roll in one gesture.
+ let rollX;
+ if(b.id==='roll')b.onpointermove=e=>{
+  if(e.pointerType!=='mouse'&&buttons.get(e.pointerId)==='marver'&&onSteel()){
+   pushSteel(e.clientX-rollX);rollX=e.clientX
+  }
+ };
  b.onpointerdown=e=>{
   if(paused||b.hidden||e.button!==0)return;
-  e.preventDefault();snd.unlock();b.setPointerCapture(e.pointerId);buttons.set(e.pointerId,b.dataset.hold);b.classList.add('held')
+  rollX=e.clientX;e.preventDefault();snd.unlock();b.setPointerCapture(e.pointerId);buttons.set(e.pointerId,b.dataset.hold);b.classList.add('held')
  };
  b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>{
   buttons.delete(e.pointerId);if(!held(b.dataset.hold))b.classList.remove('held')
@@ -83121,11 +83591,18 @@ function dot(x,y){
 const work=$('work');
 // Turn on free mouse movement in shaping, including while Air has captured
 // the pointer. Touch drags and Shift/right-drag keep their own paths.
-let lastMouse=null;
+let lastMouse=null,steelDelta=0;
+const onSteel=()=>stage()==='shape'&&(held('marver')||keys.has('KeyM'));
+function pushSteel(dx){
+ if(!dx)return;
+ if(steelDelta*dx<0)steelDelta=0;
+ steelDelta=clamp(steelDelta+dx,-34,34)
+}
 window.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse')return;
  const prev=lastMouse;lastMouse={x:e.clientX,y:e.clientY};
  if(stage()!=='shape'||paused||collection.menu||pointer||e.shiftKey||e.buttons&2)return;
+ if(onSteel()){pushSteel(prev?e.clientX-prev.x:e.movementX||0);return}
  const distance=prev?Math.hypot(e.clientX-prev.x,e.clientY-prev.y):Math.hypot(e.movementX||0,e.movementY||0);
  if(distance>.25)swipe=clamp(swipe+distance*.016,0,1.24)
 },true);
@@ -83137,7 +83614,10 @@ work.onpointerdown=e=>{
  if(stage()==='spread'){
   pointer.orbit=false;pointer.place=true;setPos(room.colourTable.pick(room.cam,e.clientX,e.clientY));sprinkle(true)
  }
- if(painting()){guide={x:e.clientX,y:e.clientY};brushAt=null}
+ if(painting()){
+  guide={x:e.clientX,y:e.clientY};brushAt=null;
+  if(studioStudy.page==='stroke')input(.09)
+ }
  if(stage()==='window'&&!editing()){auto=false;board='';pointer.dragPart=!turntable.rotate&&collection.hit(e.clientX,e.clientY)}
 };
 work.onpointermove=e=>{
@@ -83158,24 +83638,28 @@ work.onpointermove=e=>{
   if(!turntable.rotate){turntable.rotate=true;board=''}
   turntable.turn(dx*5.7/Math.min(desk.W*.78,680),dy*2.15/Math.min(desk.H,810))
  }
+ else if(onSteel())pushSteel(dx);
  else if(Math.abs(dx)+Math.abs(dy)>1){
   swipe=clamp(swipe+Math.hypot(dx,dy)*.021,0,1.32)
  }
  pointer.x=e.clientX;pointer.y=e.clientY;pointer.time=now
 };
 work.onpointerup=work.onpointercancel=work.onlostpointercapture=e=>{if(pointer?.id===e.pointerId){
- if(e.type==='pointerup'&&painting()&&!stroke&&guide)input(.085);
- pointer=null;collection.activeDrag=null;brushAt=null;stroke=false;if(e.pointerType==='touch')guide=null}};
+ if(e.type==='pointerup'&&studioStudy.page==='stroke'&&guide&&brushAt)input(.016);
+ else if(e.type==='pointerup'&&painting()&&!stroke&&guide)input(.085);
+ pointer=null;collection.activeDrag=null;brushAt=null;stroke=false;if(e.pointerType==='touch')guide=null;
+ if(e.type==='pointerup')studioStudy.endStroke();else studioStudy.armed=false
+}};
 work.onpointerleave=()=>{if(!pointer)guide=pointerHint=null};
 window.addEventListener('blur',()=>{drop();snd.mute(true)});
 window.addEventListener('focus',()=>{audioGate()});
 document.addEventListener('visibilitychange',()=>{drop();audioGate()});
 window.onresize=()=>{placeTools();collection.lastDraw="";desk.resize();room.resize();desk.last='';guide=brushAt=null;board=''};
-window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('keyup',e=>{if(keys.delete(e.code)&&e.code==='Space')studioStudy.endStroke()});
 window.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  let k=e.code;
- if($('loupe').open)return;
+ if($('loupe').open||$('folio').open)return;
  if(!$('mix').hidden){if(k==='Escape')palette.close();return}
  if(collection.menu==='paper'){
   if(k==='Escape')sketch.home();
@@ -83183,6 +83667,10 @@ window.addEventListener('keydown',e=>{
   return
  }
  if(collection.menu){if(k==='Escape')collection.close();else if(k.startsWith('Digit'))$('choices').children[+k.slice(-1)-1]?.click();return}
+ if(studioStudy.guided&&!paused){
+  if(k==='Escape'){$('exitLight').click();return}
+  if(k==='KeyV'||k==='KeyZ')return
+ }
  if(k==='Escape'){if(!paused&&stage()==='window'&&turntable.focused){expandGlass();return}modal(paused?'':'about');return}
  if(paused)return;
  if(e.key==='Tab')return;
@@ -83203,7 +83691,7 @@ window.addEventListener('keydown',e=>{
  e.preventDefault();if(e.repeat)return;snd.unlock();
 
  if(intro){if(k==='Enter'||k==='Space')sketch.start(4);return}
- if(k==='Enter'){advance();return}
+ if(k==='Enter'){if(!studioStudy.guided)advance();return}
  if(stage()==='spread'&&k.startsWith('Digit'))$('paint'+(+k.slice(-1)-1)).click();
  if(stage()==='window'&&!editing()&&k==='Space'){playWalk();return}
  keys.add(k)
@@ -83211,12 +83699,17 @@ window.addEventListener('keydown',e=>{
 function input(dt){
  let ax=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),ay=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  let fire=keys.has('Space'),turn=ax||(held('turn')?1:swipe);
+ const manualRoll=onSteel()&&!held('turn')&&!ax;
+ if(manualRoll){
+  const distance=clamp(steelDelta,-380*dt,380*dt);
+  turn=distance/(190*Math.max(dt,.001));steelDelta-=distance;swipe=0
+ }else steelDelta=0;
  // Gathering and blocking use only rotation, even when Space is held.
  const air=stage()==='bubble'?!s.ready&&(held('air')||fire||!!pointer&&!pointer.orbit):
   stage()==='shape'&&(held('air')||fire);
  swipe*=Math.exp(-dt*2.88);if(Math.abs(swipe)<.016)swipe=0;
  let active=painting(),brushing=active&&(fire||!!pointer);
- let pressure=0,pol=+(stage()==='polish'||editing()&&collection.tool==='polish');
+ let frostLeft=0,pressure=0,pol=+(stage()==='polish'||editing()&&collection.tool==='polish');
  if(active){
   const {cx,cy,r,l,flip}=bounds(),object=editing()?collection.current.s:s;
   if(fire||ax||ay){
@@ -83238,6 +83731,11 @@ function input(dt){
      $('undo').disabled=false
     }
     const atlas=activeMap();
+    if(pol){
+     const ix=4*(Math.round(clamp(y)*(atlas.h-1))*atlas.w+Math.round(clamp(x)*(atlas.w-1)));
+     frostLeft=spot.haze??Math.max(object.veil||0,atlas.map[ix]/255)*(1-atlas.map[ix+1]/255);
+     if(studioStudy.page==='stroke')studioStudy.armed=true
+    }
     let start=brushAt||{x,y};
     if(editing())start={x:start.x+Math.round(x-start.x),y:start.y};
     let distance=Math.hypot((x-start.x)*(editing()?Math.PI*spot.radius:1),(y-start.y)*1.35);
@@ -83245,7 +83743,7 @@ function input(dt){
     let n=Math.min(80,1+Math.floor(distance/.025));
     for(let i=1;i<=n;i++){
      let xx=lerp(start.x,x,i/n),yy=lerp(start.y,y,i/n);
-     const rate=(dt*(pol?1.64:1.75)+distance*(pol?2.54:2.55))/n;
+     const rate=(studioStudy.page==='stroke'?2:1)*(dt*(pol?1.64:1.75)+distance*(pol?2.54:2.55))/n;
      const hit=editing()?workBelt(atlas,xx,yy,pol,rate,spot.radius):atlas.rub(xx,yy,pol,rate);
      if(!pol&&hit&&xx>.1&&xx<.9&&!atlas.point)atlas.point={x:(xx-.5)*2+shift,y:yy-.5}
     }
@@ -83265,14 +83763,14 @@ function input(dt){
   if(!heldPour){lastPour=null;passTime=0}
  }
  const p=stage()==='window'?collection.current:null,outer=p?collection.wall||p:null;
- const I={clear:skip,finish:skip,polishing:!!pol,dragging:!!(pointer?.dragPart&&collection.activeDrag?.started),join:collection.join,obscured:outer?.s.veil||0,pour:pourTime>0,air,turn,reheat:held('reheat')||keys.has('KeyG')||keys.has('KeyR'),marver:held('marver')||keys.has('KeyM'),position,action:go,rubbed:desk.atlas.area[pol],walk,brushing,pressure,dot:guide,move:auto,clock};
+ const I={manualRoll,frostLeft,clear:skip,finish:skip,polishing:!!pol,dragging:!!(pointer?.dragPart&&collection.activeDrag?.started),join:collection.join,obscured:outer?.s.veil||0,pour:pourTime>0,air,turn,reheat:held('reheat')||keys.has('KeyG')||keys.has('KeyR'),marver:held('marver')||keys.has('KeyM'),position,action:go,rubbed:desk.atlas.area[pol],walk,brushing,pressure,dot:guide,move:auto,clock};
  go=skip=collection.join=false;return I
 }
 let last=0;
 function run(t){
  requestAnimationFrame(run);
  let dt=clamp((t-last)*.001,0,.085);last=t;
- if(document.hidden||paused||collection.menu||!$('mix').hidden)return;
+ if(document.hidden||paused||$('folio').open||collection.menu||!$('mix').hidden)return;
  if(intro)return;
  let A=stage(),I=input(dt);
  let simdt=isHot(s)?room.route(s,dt,I):dt;
@@ -83341,7 +83839,7 @@ globalThis.hotGoal=(()=>{
   }else if(warming){
    text=s.heat>.86?say('Release Reheat','松开回热'):say('Reheat to 86%','回热至 86%');
   }else if(s.marver){
-   text=cold?say('Release and reheat','松开后回热'):say('Turn to smooth','转动吹管，滚圆玻璃');
+   text=cold?say('Release and reheat','松开后回热'):say('Roll left and right','左右来回滚料');
   }else if(full){
    text=say('Anneal now ✓','可以退火了 ✓');
   }else if(cold){
@@ -83428,6 +83926,7 @@ function cursorHint(){
    w=4*f*r*spot.stretch;h=2*f*l*activeMap().w/activeMap().h;
    mode=pol?'polish':'frost';
    txt=held?'':(pol?say('Rub to reveal','擦亮'):say('Sweep to frost','拖动喷砂'))+(editing()?' · '+formName(collection.current):'');
+   if(pol&&!held&&editing()&&spot.haze<=.035)txt=say('Clear here','这里已清透');
    if(pol&&!held&&!editing()){
     const map=activeMap(),u=clamp(spot.x);
     const pos=(Math.round((1-v)*(map.h-1))*map.w+Math.round(u*(map.w-1)))*4;
@@ -83454,7 +83953,7 @@ function cursorHint(){
   txt=s.catching?say('Breathe in','吸气'):held?say('Blowing','吹气中'):say('Hold to blow','按住吹气')
  }else if((isRoll()&&!s.ready||a==='shape')&&!room.moving){
   if(held||pointer?.orbit)return hide();
-  native='ew-resize';txt=a==='shape'?say('↔ Move to turn','↔ 移动鼠标转动'):say('↔ Drag to turn','↔ 拖动旋转')
+  native='ew-resize';txt=s.marver?say('↔ Roll on steel','↔ 在钢板上滚动'):a==='shape'?say('↔ Move to turn','↔ 移动鼠标转动'):say('↔ Drag to turn','↔ 拖动旋转')
  }else return hide();
  cue.hidden=false;cue.dataset.action=mode;cue.dataset.active=held?'1':'0';
  work.style.cursor=mode!=='tip'?'none':a==='spread'?'crosshair':a==='bubble'?'pointer':native;
@@ -83551,9 +84050,234 @@ $('depth').oninput=e=>{palette.tint.strength=e.target.value/100;palette.update()
 $('centre').oninput=e=>{palette.tint.midpoint=e.target.value/100;palette.update()};
 for(const [id,stop] of [['baseStop','foot'],['tipStop','crown'],['solidStop','solid']])$(id).onclick=()=>{palette.stop=stop;if(stop==='solid')palette.pick(palette.tint.foot??palette.tint.crown);else palette.update()};
 
+// Each gallery draft, imported file and guided exercise has its own slot.
+// Comparing holds A as a detached snapshot. Editing A stows B until comparison.
+const studioStudy={
+ files:new Map(), serial:0, page:'', attempt:0, baseline:null, help:false, armed:false,
+ get meta(){
+  const k=collection.slot;
+  if(!this.files.has(k))this.files.set(k,{before:null,note:'',title:'',view:null});
+  return this.files.get(k)
+ },
+ get paired(){return this.page==='pair'},
+ get guided(){return !!this.page},
+ title(){const a=Plates[collection.mode-4];return this.meta.title||(a?say(a[1],a[2]||a[1]):say('Free study','自由习作'))},
+ view(){
+  const {parts,index,mode,lifted,solo}=collection;
+  const angle=sketch.active&&this.meta.view||turntable;
+  return {parts,index,mode,solo,lifted,yaw:angle.yaw,pitch:angle.pitch}
+ },
+ rememberAngle(){
+  if(collection.slot!=null&&stage()==='window')this.meta.view={yaw:turntable.yaw,pitch:turntable.pitch}
+ },
+ restoreAngle(view=this.meta.view){
+  if(!view)return;
+  turntable.yaw=view.yaw;turntable.pitch=view.pitch;walk=Math.sin(view.yaw);auto=false;
+  collection.lastDraw=''
+ },
+ leave(){
+  this.page='';this.peek=false;this.attempt=0;this.baseline=null;this.firstView=null;this.armed=false;
+  $('essay').hidden=true;document.body.classList.remove('exercise','paired');collection.lastDraw=''
+ },
+ clear(){this.leave();this.files.clear()},
+ localise(){
+  const t={
+   firstLight:['A study in light   /   Blurred Flower Shadow','光的习作　/　花影'],
+   offerTitle:['How much green can you see through pink?','隔着粉色，你能看见多少绿色？'],
+   offerAction:['Polish a Bell  →','抛光钟罩  →'],openProject:['Open study','打开习作'],
+   studyFile:['Save & notes','保存与笔记'],filesButton:['Study','习作'],bookFile:['Study','习作'],
+   titleLabel:['Title','标题'],noteLabel:['Notes','笔记'],saveProject:['Save study ↓','保存习作 ↓'],
+   still:['Save image','保存图片'],seePair:['Compare A and B','对照 A 和 B'],fromDisk:['Choose a study file','选择习作文件'],
+   openHelp:['Reopen a Still Warm study from this device. Files stay on your device.','打开本机保存的《余温》习作。文件不会上传。'],
+   raiseText:['Crown','罩顶']
+  };
+  for(const [id,v] of Object.entries(t))label(id,say(...v));
+  if(!$('bellDetail').hasAttribute('src'))$('bellDetail').src=plateImages['b7-2'];
+  info('endFile',say('Close','关闭'));info('bookFile',say('Save or compare studies','保存或对照习作'));
+  info('filesButton',say('Save or compare studies','保存或对照习作'));
+  if(this.guided)this.panel()
+ },
+ // Restore into a fresh session slot. Opening a file never replaces a draft.
+ activate(k,slot,view,history=[]){
+  collection.stash();this.leave();
+  Object.assign(collection,{mode:k,slot,parts:view.parts,index:view.index,history,menu:'',tool:'move',solo:!!view.solo,lifted:view.lifted||0,pending:null,activeDrag:null});
+  s=blankPiece(0).s;intro=false;desk.atlas=new Surface();changed();this.restoreAngle(view);collection.sync();audioGate()
+ },
+ start(){
+  if(room.unavailable||!desk.art.gl){modal('graphics');return}
+  const parts=Plates[3][4]();parts[0].s.veil=.74;
+  const id='bell-'+(++this.serial);
+  this.activate(7,id,{parts,index:0,yaw:0,pitch:.092});
+  this.meta.title=say('Blurred Flower Shadow','花影')+' · '+this.serial;
+  this.baseline=Folio.clone(this.view());
+  this.attempt=1;this.show('angle')
+ },
+ show(page){
+  this.page=page;this.armed=false;this.peek=false;turntable.rotate=page!=='stroke';turntable.focused=false;
+  auto=false;guide=null;collection.switch(page==='stroke'?'polish':'move');
+  document.body.classList.add('exercise');document.body.classList.toggle('paired',this.paired);
+  $('essay').hidden=false;this.panel()
+ },
+ panel(){
+  const isA=this.attempt===1,letter=isA?'A':'B';
+  $('pairNames').hidden=!this.paired;
+  btn('prior',say('Hold for before','按住看原样'),this.page==='look');
+  btn('exitLight',say('← Gallery','← 作品廊'));
+  let step='',title='',hint='',buttons=[];
+  if(this.page==='angle'){
+   step=say('Blurred Flower Shadow   /   Find an angle','花影　/　寻找角度');
+   title=say('Where should green appear?','从哪里看见绿色？');
+   hint=say('Turn the Bell. Find a view where the green rim could show and the pink bead stay hidden.','转动钟罩，找一个能露出绿色边缘又能藏住粉色珠子的角度。');
+   buttons=[[say('Lift Bell','提起钟罩'),()=>this.lift()],[say('Polish here','在这里抛光'),()=>{collection.lifted=0;this.firstView={yaw:turntable.yaw,pitch:turntable.pitch};this.show('stroke')}]];
+   if(collection.lifted)buttons[0][0]=say('Lower Bell','放下钟罩')
+  }else if(this.page==='stroke'){
+   step=say('One stroke   /   ','一笔　/　')+letter;
+   title=isA?say('Open a passage in the frost.','在雾面上抛亮一小片。'):say('Try a different opening.','换个位置，再试一笔。');
+   hint=say('Rub one spot. Lift to finish, then drag to turn.','按住一处来回擦，松手即完成这一笔。再拖动可旋转钟罩。');
+   buttons=[[say('Change angle','换个角度'),()=>this.show(isA?'angle':'second')],[collection.current.atlas.tool===1?say('Use fine tool','换细工具'):say('Use broad tool','换宽工具'),()=>{$('finer').click();this.panel()}]]
+  }else if(this.page==='second'){
+   step=say('Second take   /   B','第二次　/　B');title=say('Where else might the green rim show?','还能从哪里看见绿色的边缘？');
+   hint=say('The first finish is safe. Turn this fresh Bell to another angle.','第一件已保留。转动这件新钟罩，换个角度。');
+   buttons=[[say('First angle','最初角度'),()=>this.restoreAngle(this.firstView)],[say('Polish B','抛光 B'),()=>{this.secondView={yaw:turntable.yaw,pitch:turntable.pitch};this.show('stroke')}]]
+  }else if(this.page==='look'){
+   step=say('Turn the Bell   /   ','转动钟罩　/　')+letter;
+   title=say('When does the green disappear?','什么时候看不见绿色了？');
+   hint=say('Drag to look around. A wider stroke reveals more and leaves less mist.','拖动环视。抛亮的范围越大，留下的雾面越少。');
+   buttons=[[say('First angle','最初角度'),()=>this.restoreAngle(this.firstView)],[say('Redo stroke','重擦这一笔'),()=>this.clean(false)],
+    [isA?say('Blow Bell','吹制钟罩'):say('Reblow B','重吹 B'),()=>this.blow()],[isA?say('Keep A and try B','保留 A，试试 B'):say('Compare A and B','对照 A 和 B'),()=>isA?this.clean(true):this.compare()]]
+  }else if(this.paired){
+   step=say('Two studies   /   One light','两件习作　/　同一束光');title=this.title();
+   hint=say('Drag either study to turn both in the same light. Which view would you keep?','拖动任一习作，在同一束光下同步转动。你想保留哪一个视角？');
+   buttons=[[say('A’s view','A 的视角'),()=>this.restoreAngle(this.meta.before)],
+    [say('Save pair','保存两件'),()=>this.dialog(false)],[say('Edit A','编辑 A'),()=>this.edit(true)],[say('Edit B','编辑 B'),()=>this.edit(false)]]
+  }
+  label('askStep',step);label('askTitle',title);label('askHint',hint);
+  for(const id of ['angleBack','revisit','editionA','editionB'])$(id).hidden=true;
+  const ids=buttons.length===2?['editionA','editionB']:['angleBack','revisit','editionA','editionB'];
+  buttons.forEach(([txt,fn],i)=>{btn(ids[i],txt,true,i===buttons.length-1);$(ids[i]).onclick=fn});
+  collection.lastDraw=''
+ },
+ lift(){collection.lifted=collection.lifted?0:collection.current.id;collection.sync();this.panel()},
+ clean(next){
+  if(next){this.meta.before=Folio.clone({...this.view(),...this.firstView});this.attempt=2}
+  const v=Folio.clone(this.baseline);
+  collection.parts=v.parts;collection.index=v.index;collection.history=[];collection.lifted=0;
+  this.restoreAngle(!next&&this.attempt===2?this.secondView:this.firstView);this.show(next?'second':'stroke')
+ },
+ endStroke(){if(this.armed&&this.page==='stroke'){this.armed=false;this.show('look')}},
+ compare(){
+  if(!this.meta.before||!collection.current)return;
+  if(sketch.active)sketch.preview();
+  if(this.meta.editA)this.exchange();
+  this.show('pair')
+ },
+ exchange(){
+  const old=this.meta.before;
+  this.meta.before=Folio.clone(this.view());this.meta.editA=!this.meta.editA;
+  collection.parts=old.parts;collection.index=old.index;collection.history=[];
+  collection.lifted=old.lifted;collection.solo=old.solo
+ },
+ edit(swap){
+  if(swap)this.exchange();
+  this.leave();turntable.rotate=true;turntable.focused=innerWidth<=820;
+  collection.switch('move');board='';hud()
+ },
+ blow(){
+  const p=collection.current;
+  if(!this.meta.before)this.meta.before=Folio.clone({...this.view(),...this.firstView});
+  const target={id:p.id,walk,sketch:true,returnLight:true,yaw:turntable.yaw,pitch:turntable.pitch};
+  this.leave();collection.pending=target;begin(p.s.form,p.s.material,p)
+ },
+ returned(target){this.restoreAngle(target);this.compare()},
+ dialog(read){
+  drop();auto=false;const dlg=$('folio');$('writing').hidden=read;$('reading').hidden=!read;
+  label('paperType',say('Still Warm   /   Studio','余温　/　工作室'));
+  label('folioHeading',read?say('Open a study','打开习作'):say('Study notes','习作笔记'));
+  label('fileResult','');
+  if(!read){
+   $('projectTitle').value=this.title();$('projectNote').value=this.meta.note;
+   $('projectNote').placeholder=say('What would you change if you made it again?','如果再做一次，你想改变什么？');
+   $('still').hidden=sketch.active;$('pinStudy').hidden=this.guided;
+   $('seePair').hidden=!this.meta.before||this.paired;
+   label('pinStudy',this.meta.editA?say('Replace B with this version','用当前版本替换 B'):this.meta.before?say('Replace A with this version','用当前版本替换 A'):say('Keep this version as A','保留当前版本为 A'));
+   label('pinHelp',this.meta.before?(this.paired?'':say('Editing ','正在编辑 ')+(this.meta.editA?'A':'B')+' · ')+say('Both versions, the viewing angle and your notes go into one editable file.','两个版本、观察角度和笔记将保存在同一个可编辑文件中。'):this.guided?say('Saves this glass and angle. Reopen in the studio to keep editing.','保存当前玻璃和视角。在工作室中重新打开后可继续编辑。'):say('Keep A, then change the glass to compare both versions. Save a study to reopen it later.','保留 A，再改动玻璃，即可对照两个版本。保存习作后可随时重新打开。'));
+   this.confirm=false
+  }else{
+   const list=$('sessions');list.replaceChildren();
+   for(const [key,slot] of Object.entries(collection.sets)){
+    if(!slot?.parts?.length)continue;
+    const idx=isNaN(+key)?key:+key,meta=this.files.get(idx);
+    const button=document.createElement('button'),a=Plates[slot.mode-4];
+    button.textContent=(meta?.title||(a?say(a[1],a[2]||a[1]):say('Free study','自由习作')))+'  ↗';
+    button.type='button';list.append(button);button.onclick=()=>{dlg.close();this.activate(slot.mode,idx,{...slot,yaw:0,pitch:.092,...meta?.view},slot.history);if(meta?.before)this.compare()}
+   }
+  }
+  dlg.showModal();audioGate()
+ },
+ save(){
+  try{
+   const view=this.view();
+   const pair=this.meta.editA?{current:{...this.meta.before,yaw:view.yaw,pitch:view.pitch},before:view}:{current:view,before:this.meta.before};
+   const contents=Folio.encode({...pair,title:this.title(),note:this.meta.note});
+   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([contents],{type:'application/json'}));
+   link.download='Still-Warm-'+this.title().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,55)+'-08.json';
+   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   label('fileResult',say('Study prepared. Reopen the download from Gallery → Open study.','习作已准备好。可从“作品廊 → 打开习作”载入下载的文件。'))
+  }catch(e){label('fileResult',say('This study could not be saved. Try a smaller composition.','无法保存，请尝试减少构件。'))}
+ },
+ async read(file){
+  if(!file)return;
+  try{
+   if(file.size>Folio.maxBytes)throw Error('size');
+   const data=Folio.decode(await file.text());
+   if(!$('folio').open||!intro)return;
+   if(room.unavailable||!desk.art.gl){$('folio').close();modal('graphics');return}
+   const {current,note,title,before}=data;
+   const slot='file-'+(++this.serial);
+   this.files.set(slot,{note,title,before,view:{yaw:current.yaw,pitch:current.pitch}});
+   $('folio').close();this.activate(current.mode,slot,current);
+   if(before)this.compare()
+  }catch(e){label('fileResult',say('Choose an intact Still Warm study file, up to 32 MB.','请选择完整的《余温》习作文件，大小不超过 32 MB。'))}
+ }
+};
+const prior=$('prior');
+function seePrior(value){
+ if(value&&studioStudy.page!=='look')return;
+ studioStudy.peek=value;collection.lastDraw='';
+ prior.classList.toggle('held',value);prior.setAttribute('aria-pressed',String(value))
+}
+prior.onpointerdown=e=>{prior.setPointerCapture(e.pointerId);seePrior(true)};
+prior.onlostpointercapture=prior.onpointerup=prior.onpointercancel=prior.onblur=()=>seePrior(false);
+prior.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();seePrior(true)}};
+prior.onkeyup=()=>seePrior(false);
+$('startBell').onclick=()=>studioStudy.start();
+$('openProject').onclick=()=>studioStudy.dialog(true);
+for(const id of ['studyFile','filesButton','bookFile'])$(id).onclick=()=>studioStudy.dialog(false);
+$('exitLight').onclick=()=>sketch.home();
+$('projectTitle').oninput=e=>studioStudy.meta.title=e.target.value;
+$('projectNote').oninput=e=>studioStudy.meta.note=e.target.value;
+$('fromDisk').onclick=()=>$('readProject').click();
+$('readProject').onchange=e=>{const file=e.target.files[0];e.target.value='';studioStudy.read(file)};
+$('folio').onclose=()=>{if(studioStudy.guided)studioStudy.panel();audioGate()};
+$('still').onclick=save;
+$('saveProject').onclick=()=>studioStudy.save();
+$('pinStudy').onclick=()=>{
+ if(studioStudy.meta.before&&!studioStudy.confirm){studioStudy.confirm=true;label('pinStudy',say('Confirm replacement','确认替换'));return}
+ try{
+  studioStudy.meta.before=Folio.clone(studioStudy.view());
+  $('seePair').hidden=false;$('pinStudy').hidden=true;
+  label('pinHelp',studioStudy.meta.editA?say('B is kept. Close to edit A. Save the study to keep both versions.','已保留 B。关闭面板可编辑 A。保存习作可保留两个版本。'):say('A is kept in this session. Close to edit B. Save the file to keep both after closing the game.','本次会话已保留 A。关闭面板可编辑 B。要长期保留两个版本，请保存文件。'))
+ }catch(e){label('fileResult',say('Cannot keep this version. Try fewer pieces.','无法保留此版本，请尝试减少构件。'))}
+};
+$('seePair').onclick=()=>{$('folio').close();studioStudy.compare()};
+$('crownLift').onpointerdown=()=>collection.remember();
+$('crownLift').onkeydown=e=>{if(!e.repeat&&/^(Arrow|Home|End|Page)/.test(e.key))collection.remember()};
+$('crownLift').oninput=e=>{collection.current.crownLift=+e.target.value;collection.sync()};
+
 // The same pieces, outlines and colours travel from paper to the hot shop.
 function gallery(){
- label('edition',say('Glass study    /    07','玻璃习作    /    07'));
+ studioStudy.localise();
+ label('edition',say('Glass study    /    08','玻璃习作    /    08'));
  label('dedication',say('For Zhao Jinya','余温　·　为赵瑾雅而作'));
  label('galleryTitle',say('Gallery','作品廊'));
  label('howStart',say('Choose a work to recreate, or begin with a blank sheet.','选择一件作品重新创作，或从一张白纸开始。'));
@@ -83614,14 +84338,15 @@ const sketch={
  get active(){return !$('book').hidden},
  start(k){
   if(room.unavailable||!desk.art.gl){modal('graphics');return}
-  collection.stash();collection.mode=k;
+  collection.stash();collection.mode=k;collection.slot=k;studioStudy.leave();
   const old=collection.sets[k],parts=old?.parts||(k===3?[]:this.plate[4]());
   Object.assign(collection,{parts,index:old?.index??(parts.findIndex(isRoot)<0?0:parts.findIndex(isRoot)),history:old?.history||[],tool:'move',solo:false,lifted:0,pending:null,activeDrag:null});
   s=blankPiece(0).s;intro=false;desk.atlas=new Surface();changed();
-  this.open()
+  collection.menu='paper';this.open()
  },
  open(){
-  drop();auto=false;snd.mute(true);collection.menu='paper';collection.tool='move';collection.lifted=0;collection.solo=false;
+  if(stage()==='window'&&collection.menu!=='paper')studioStudy.rememberAngle();
+  studioStudy.leave();drop();auto=false;snd.mute(true);collection.menu='paper';collection.tool='move';collection.lifted=0;collection.solo=false;
   this.drag=null;this.pen=collection.parts.length?'':'new';$('book').hidden=false;
   document.body.classList.add('drawing');
   this.locale();this.refresh()
@@ -83630,11 +84355,11 @@ const sketch={
   $('book').hidden=true;document.body.classList.remove('drawing');collection.menu='';this.drag=null;drop();audioGate()
  },
  home(){
-  collection.stash();this.hide();intro=true;changed();localise();audioGate()
+  if(!this.active)studioStudy.rememberAngle();collection.stash();studioStudy.leave();this.hide();intro=true;changed();localise();audioGate()
  },
  preview(){
   if(!collection.parts.length)return;
-  this.hide();collection.sync();changed();collection.sync()
+  this.hide();collection.sync();changed();studioStudy.restoreAngle();collection.sync()
  },
  blow(){
   const p=collection.current;if(!p)return;
@@ -83680,6 +84405,7 @@ const sketch={
  refresh(){
   if(!this.active)return;
   const p=collection.current,parts=collection.parts,outer=isCover(p);
+  $('bookFile').disabled=!p;
   collection.sync();
   const el=$('elements'),previous=el.scrollLeft;el.replaceChildren();
   for(let [i,a] of parts.entries()){
