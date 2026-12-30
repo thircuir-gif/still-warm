@@ -6,7 +6,7 @@
 <title>Still Warm · 余温 — Jérémie Thircuir</title>
 <meta name="author" content="Jérémie Thircuir">
 <meta name="description" content="A glassblowing game inspired by the work of Zhao Jinya. Sketch a sculpture, blow each piece in the white hot shop, then frost and polish it in the light.">
-<meta name="theme-color" content="#fbfbfa">
+<meta name="theme-color" content="#ffffff">
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#241f1b;--oxide:#b8310d;--verm:#cc3b11;--margin:clamp(24px,4.25vw,92px);--bt:clamp(27px,5.5vh,67px);--paper:#fbfbfa;--book:Baskerville,"Baskerville Old Face","Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--light:247,248,248}
 body,html{height:100%;width:100%;margin:0;overflow:hidden;background:#f7f8f9;color:var(--ink);font-family:var(--sans);user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -703,28 +703,8 @@ body:not([data-scene=spread]) :is(#railPin,#specimenLine),body:not(:is([data-sce
  #dials{top:12px;left:calc(var(--margin) + 126px);transform:none}
 }
 
-/* White gallery and the paper studio */
-#studio #cover{pointer-events:auto;background:#fbfbfa;overflow:auto;touch-action:pan-y;padding:0 var(--margin) 28px}
-[data-scene=intro] header{z-index:2;top:17px}
-[data-scene=intro] #work,[data-scene=intro] #studio3d,[data-scene=intro] .shade{visibility:hidden}
-[data-scene=intro] #modal{z-index:20}
-#cover .galleryPage{max-width:1510px;margin:0 auto;touch-action:pan-y;padding-top:26px}
-#cover .title{position:static;transform:none;align-items:center;gap:4px}
-#cover h1{font-size:clamp(48px,5.5vw,81px)}
-#cover #dedication{font-size:14px}
-.galleryIntro,.byLine{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.galleryIntro{margin:clamp(10px,2vh,33px) 0 20px}
-.galleryIntro h2{font-size:clamp(30px,3vw,49px)}
-.galleryIntro p{font-size:15px;line-height:1.4;color:#585350}
-#cover #arrange{border:0;background:#a73014;color:white;font-size:16px;height:48px;padding:0 24px}
-#cover #arrange:hover{background:#832908}
-#works{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 1.65vw}
-#works button{min-width:0;width:100%;height:auto;align-self:start;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:11px 6px;padding:0;border:0;border-radius:0;text-align:left;background:transparent;letter-spacing:-.03em;white-space:normal;touch-action:pan-y;font:normal clamp(17px,1.63vw,25px)/1.07 var(--book)}
-#works button:hover,#works button:focus-visible{color:var(--oxide);box-shadow:none}
-#works img{grid-column:1/-1;width:100%;height:clamp(154px,25.5vh,23vw);object-fit:cover;object-position:center;background:#f4f4f4;mix-blend-mode:multiply}
-#works button:hover img{box-shadow:0 4px 20px #2720140f}
-#works small,#rights,#credit,#plateBy{font:400 11px/1.35 var(--sans);color:#686460;letter-spacing:.015em}
-.byLine{margin-top:30px;border-top:1px solid #2222;padding:13px 0}
+/* Paper studio */
+#plateBy{font:400 11px/1.35 var(--sans);color:#686460;letter-spacing:.015em}
 #book,#mix{position:absolute;inset:0;z-index:6;background:#f8f8f6;padding:0 clamp(16px,3vw,62px);overflow:auto;touch-action:pan-y}
 #book{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #book *:not(canvas,input),#mix *:not(input){touch-action:pan-y}
@@ -785,22 +765,9 @@ body.drawing #studio>:not(#book,#mix,#modal,#folio){visibility:hidden}
 #tools #relations #lift{flex:0 0 auto;padding:0 8px}
 #tools #relations #toWall{flex:none}
 @media(min-width:821px) and (max-width:1050px){
- #works{gap:20px 12px}
- #works button{display:flex;flex-direction:column;align-items:start;gap:4px}
- #works img{height:22vw}
  .sheetLayout{grid-template-columns:150px 1fr 247px;gap:16px}
 }
 @media(max-width:820px){
- #cover .galleryPage{padding-top:72px}
- #cover .title{align-items:flex-start}
- #cover h1{font-size:51px}
- #cover .galleryIntro h2{font-size:27px}
- .galleryIntro{gap:12px;margin:15px 0}
- .galleryIntro p{font-size:13px;max-width:320px}
- #cover #arrange{font-size:13px;padding:0 13px;height:39px}
- #works{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
- #works button{display:flex;align-items:start;flex-flow:column;gap:6px}
- #works img{height:43vw}
  #book{display:block;padding:0 13px}
  .bookbar{gap:6px;padding:10px 0}
  #bookTitle{font-size:19px}
@@ -849,9 +816,6 @@ body.drawing #studio>:not(#book,#mix,#modal,#folio){visibility:hidden}
 @media(max-width:375px){
  #book .bookEnd button{font-size:12px;padding:0 9px}
  #countLabel{font-size:10px;max-width:46px}
- #works button{font-size:16px}
- .galleryIntro p{font-size:12px}
- #cover #arrange{font-size:12px;padding:0 10px}
  #picker #allPaints:before{display:none}
  #tools #relations button{padding:0 5px}
 }
@@ -877,17 +841,7 @@ body.drawing #studio>:not(#book,#mix,#modal,#folio){visibility:hidden}
 @media(max-width:360px){#book .bookEnd button{padding:0 6px;font-size:11px}}
 
 
-/* A photograph begins the exercise. The only colours are in the work. */
-#cover #startBell{display:grid;grid-template-columns:clamp(112px,15vw,238px) 1fr auto;gap:clamp(16px,3vw,55px);width:100%;height:auto;white-space:normal;padding:0 3% 0 0;text-align:left;border-radius:0;border:0;background:#f0efec;margin:clamp(14px,2.6vh,32px) 0 22px;overflow:hidden;touch-action:pan-y}
-#bellDetail{width:100%;height:clamp(94px,13vh,146px);object-fit:cover;object-position:50% 48%;mix-blend-mode:multiply}
-.bellLine{display:grid;gap:7px}
-#firstLight{letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:#685856}
-#offerTitle{font:normal clamp(24px,2.4vw,41px)/1.03 var(--book);letter-spacing:-.025em}
-#offerAction{font-size:16px;color:var(--oxide)}
-#cover #startBell:hover{background:#f1e9e6;box-shadow:none}
-#cover #startBell:active{color:inherit}
-.galleryControls,#studyNav,#shelfButtons,#studyVersions,.fileActions,#folio .titleRow{display:flex;align-items:center;gap:8px}
-#openProject{height:48px}
+#studyNav,#shelfButtons,#studyVersions,.fileActions,#folio .titleRow{display:flex;align-items:center;gap:8px}
 body.exercise :is(#sight,#footer,#tools,#touchup,.smallLogo,#status){display:none!important}
 body.exercise header{justify-content:flex-end}
 #essay{position:absolute;inset:0;pointer-events:none}
@@ -924,8 +878,6 @@ body.exercise header{justify-content:flex-end}
 @media(max-width:930px){
  #shelfButtons{max-width:47%}
  #shelfButtons button{font-size:14px;height:42px}
- .galleryIntro{gap:10px}
- #cover .galleryControls button{font-size:14px;padding:0 15px;height:42px}
 }
 @media(max-width:820px) and (min-height:541px){
  #studyNav{top:calc(15px + env(safe-area-inset-top))}
@@ -939,14 +891,6 @@ body.exercise header{justify-content:flex-end}
  #askHint{font-size:14px}
  #askStep{letter-spacing:.1em}
  #sight button{gap:4px}
- #cover #startBell{grid-template-columns:25% 1fr;gap:6px 13px;padding-right:12px;margin:16px 0 19px}
- #bellDetail{grid-row:1/3;height:100%;min-height:112px;max-height:148px;object-fit:cover}
- .bellLine{padding-top:12px}
- #firstLight{font-size:9.5px;letter-spacing:.08em}
- #offerTitle{font-size:clamp(20px,4.9vw,28px)}
- #offerAction{font-size:13px;align-self:start;padding-bottom:12px}
- .galleryIntro{flex-wrap:wrap}
- #cover .galleryControls button{font-size:13px;height:38px}
 }
 @media(max-width:500px){
  #studyNav{left:10px}
@@ -957,8 +901,6 @@ body.exercise header{justify-content:flex-end}
  #countLabel{display:none}
  #book .bookEnd{justify-content:space-between}
  #book .bookEnd button{flex:auto}
- .galleryControls{width:100%}
- #cover .galleryControls button{flex:1;padding:0 8px}
 }
 @media(max-width:369px){
  .exercise #reset,[data-scene=window] #reset{display:none}
@@ -974,7 +916,158 @@ body.exercise header{justify-content:flex-end}
  #askHint{font-size:12px}
  #askStep{font-size:9px}
  #shelfButtons{gap:4px}
- #cover #startBell{margin:10px 0}
+}
+
+/* White gallery. The photographs stay on their own shared white field. */
+[data-scene=intro] #work,[data-scene=intro] #studio3d,[data-scene=intro] .shade,[data-scene=intro] #edition{display:none}
+[data-scene=intro] #modal{z-index:20}
+[data-scene=intro]{--headTop:calc(clamp(21px,3.9vh,55px) + env(safe-area-inset-top));--utils:146px;--pad:clamp(25px,4.1vw,98px);--base:calc(clamp(25px,5.2vh,70px) + env(safe-area-inset-bottom))}
+[data-scene=intro] header{top:var(--headTop);left:auto;right:var(--pad);z-index:3;height:46px}
+[data-scene=intro] #studioNav{gap:6px}
+[data-scene=intro] #studioNav button{color:#25201f;background:none;border-color:transparent;font-size:15px;width:38px;height:38px}
+[data-scene=intro] #studioNav button:hover{background:#f6f5f4;box-shadow:none}
+[data-scene=intro] #studioNav svg{width:21px;height:21px}
+#studio #cover{pointer-events:auto;overflow:hidden;background:#fff;color:#211f1e;isolation:isolate}
+#cover button{border:0;padding:0;background:none;box-shadow:none;border-radius:0;color:inherit;font-weight:400}
+#cover button:hover,#cover button:active{box-shadow:none;color:var(--oxide)}
+#galleryHead,#galleryFoot{position:absolute;z-index:2;left:var(--pad);right:var(--pad);align-items:center;pointer-events:none}
+#galleryHead{top:var(--headTop);display:flex;justify-content:space-between;height:46px;right:calc(var(--pad) + var(--utils))}
+#signature{margin:0;font:normal clamp(40px,3.78vw,69px)/1 var(--book);letter-spacing:-.062em;color:#1f1c19;white-space:nowrap}
+#signature em{color:#c43914;font-weight:normal}
+#entryTools{display:flex;align-items:center;gap:clamp(18px,2.2vw,46px);margin-right:8px}
+#entryTools:after{content:'';height:22px;width:1px;background:#dedbd8}
+#entryTools button,#galleryMake button{font-size:clamp(14px,1.06vw,18px);height:45px;gap:9px}
+#entryTools svg,#lookGlass svg{width:19px;height:19px;stroke-width:1.5}
+#roomRail{position:absolute;z-index:1;inset:calc(9vh + env(safe-area-inset-top)) 0 calc(16vh + env(safe-area-inset-bottom));touch-action:none;cursor:grab;user-select:none;overflow:visible}
+#roomRail .hanging{width:calc(var(--size) * .68);height:var(--size);position:absolute;left:calc(50% - var(--size) * .34);top:calc(50% - var(--size) * .5);touch-action:none;background:none;outline:none;transition:none;will-change:transform;cursor:pointer}
+#roomRail .hanging span{position:absolute;top:0;left:50%;height:100%;width:calc(var(--size) * 1.04);transform:translateX(-50%);transition:opacity .3s;pointer-events:none}
+#roomRail img{position:absolute;top:0;height:100%;left:50%;width:auto;pointer-events:none;max-width:none;-webkit-user-drag:none}
+#roomRail .hanging span{mask-image:linear-gradient(90deg,transparent,#000 calc(50% - var(--edge)),#000 calc(50% + var(--edge)),transparent)}
+#roomRail img{mask-image:linear-gradient(transparent var(--ceiling),#000 var(--head),#000 var(--horizon),transparent var(--fade))}
+#roomRail.pulling,#roomRail.pulling .hanging{cursor:grabbing}
+#galleryFoot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;bottom:var(--base)}
+#wallLabel{min-width:0}
+#wallLine{display:flex;align-items:center;gap:13px;color:#645e59;line-height:1.25;font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+#wallLine i{width:25px;height:1px;background:#c9c4c0}
+#wallTitle{font:normal clamp(29px,3.12vw,62px)/1.01 var(--book);letter-spacing:-.042em;text-wrap:balance;margin:10px 0 0}
+#galleryFoot:lang(zh) #wallTitle{font-family:'Songti SC','STSong',var(--book)}
+#passage,#works,#galleryMake{display:flex;align-items:center}
+#passage{gap:12px;pointer-events:auto;align-self:end}
+#passage>button{width:44px;height:54px}
+#passage>button svg{width:29px;height:22px;stroke-width:1.25;transition:transform .25s}
+#backWork:hover svg{transform:translateX(-4px)}
+#nextWork:hover svg{transform:translateX(4px)}
+#works button{width:28px;height:48px;position:relative}
+#works button:before,#works button:after{content:'';display:block;position:absolute;border-radius:50%}
+#works button:before{width:15px;height:15px;background:radial-gradient(ellipse 30% 22% at 32% 22%,#fff9,transparent 98%),linear-gradient(140deg,#ffffff4d,transparent 54%),linear-gradient(180deg,var(--high),var(--low));box-shadow:inset 0 0 0 .6px #32241918,inset 0 -1px 2px #210a091f;transition:transform .24s}
+#works button:after{width:21px;height:21px;border:1px solid #252019;opacity:0;transform:scale(.7);transition:transform .25s,opacity .25s}
+#works button[aria-pressed=true]:after{opacity:1;transform:none}
+#works button:hover:before{transform:scale(1.18)}
+#galleryMake{justify-self:end;align-self:end;gap:clamp(14px,1.9vw,33px);position:relative}
+#galleryMake #makeWork{border-radius:32px;background:#231f1d;color:white;gap:17px;font-weight:500;padding:0 clamp(19px,1.72vw,30px);height:54px}
+#galleryMake #makeWork:hover{background:var(--oxide)}
+#makeWork svg{width:21px;height:20px}
+#galleryMake #startBell{position:absolute;right:2px;bottom:calc(100% + 9px);height:36px;color:#aa3013}
+#galleryMake #startBell:after{content:'↗';font-size:15px}
+@media(max-width:1100px){
+ #galleryFoot{gap:14px}
+ #entryTools button,#galleryMake button{font-size:14px;gap:6px}
+ #passage{gap:3px}
+ #works button{width:25px}
+ #galleryMake #makeWork{padding:0 17px;gap:9px;height:48px}
+ #galleryMake #lookGlass svg{display:none}
+ #galleryMake{gap:16px}
+ #wallTitle{font-size:29px}
+ #wallLine{font-size:11px}
+}
+@media(max-width:910px) and (min-height:541px),(max-width:540px){
+ #roomRail{top:12vh;bottom:max(27vh,var(--minFloor,0px))}
+ #galleryFoot{grid-template-columns:1fr;justify-items:center;bottom:calc(3.8vh + env(safe-area-inset-bottom));gap:clamp(8px,1.9vh,24px)}
+ #wallLabel{text-align:center}
+ #wallLine{justify-content:center;font-size:11px}
+ #wallTitle{margin-top:7px;font-size:clamp(27px,4.6vw,44px);max-width:90vw}
+ #galleryMake{justify-self:center;gap:22px}
+ #galleryMake #lookGlass svg{display:block}
+ #galleryMake #startBell{position:static}
+ #passage{grid-row:1;gap:10px}
+ #works button{width:29px;height:41px}
+ #passage>button{height:42px}
+ #signature{font-size:39px}
+}
+@media(max-width:690px) and (min-height:541px),(max-width:540px){
+ [data-scene=intro]{--pad:5.3vw;--headTop:calc(2.4vh + env(safe-area-inset-top))}
+ #galleryHead{right:var(--pad)}
+ [data-scene=intro] #studioNav{gap:0}
+ [data-scene=intro] #studioNav button{width:35px}
+ #signature{font-size:clamp(33px,8vw,42px)}
+ #entryTools{position:absolute;left:0;right:0;top:calc(41px + 1vh);margin:0;justify-content:space-between;gap:0}
+ #entryTools button{font-size:13px;height:34px}
+ #entryTools:after{display:none}
+ #entryTools svg{width:16px;height:16px}
+ #roomRail{top:calc(76px + 4vh + env(safe-area-inset-top));bottom:max(calc(143px + 9vh + env(safe-area-inset-bottom)),var(--minFloor,0px))}
+ #galleryFoot{bottom:calc(2.9vh + env(safe-area-inset-bottom));gap:clamp(7px,1.5vh,17px)}
+ #wallLine{font-size:10.5px;gap:10px}
+ #wallTitle{font-size:clamp(25px,6.6vw,34px)}
+ #galleryMake{gap:18px}
+ #galleryMake #makeWork{height:46px}
+ #galleryMake #startBell:after,#cover.bellWork #galleryMake svg{display:none}
+ #cover.bellWork #galleryMake{gap:14px}
+ #cover.bellWork #galleryMake button{font-size:13px}
+ #cover.bellWork #makeWork{padding:0 13px}
+ #passage{gap:5px}
+ #works button{width:clamp(23px,7.2vw,29px)}
+ #passage>button{width:clamp(34px,10vw,48px)}
+}
+@media(max-width:374px) and (min-height:541px),(max-width:374px){
+ #galleryMake{gap:13px}#galleryMake #lookGlass svg{display:none}
+ #cover.bellWork #galleryMake{gap:10px}
+ #cover.bellWork #galleryMake button{font-size:12px}
+ #cover.bellWork #makeWork{padding:0 9px}
+ #wallTitle{font-size:23px;margin-top:5px}
+ #passage>button,#works button{height:35px}
+}
+@media(max-height:540px) and (min-width:541px){
+ [data-scene=intro]{--pad:3.2vw;--headTop:calc(7px + env(safe-area-inset-top));--base:calc(11px + env(safe-area-inset-bottom));--utils:100px}
+ #galleryHead,[data-scene=intro] header{height:36px}
+ [data-scene=intro] #studioNav{gap:1px}
+ [data-scene=intro] #studioNav button{width:31px;height:31px;font-size:13px}
+ #signature{font-size:29px}
+ #roomRail{top:max(10vh,41px);bottom:max(19vh,var(--minFloor,0px))}
+ #entryTools,#galleryMake{gap:14px}
+ #entryTools button,#galleryMake button{font-size:12px;height:36px}
+ #galleryMake #makeWork{padding:0 14px;height:38px;font-size:12px}
+ #wallLine{font-size:9px;gap:7px}
+ #wallTitle{font-size:21px;margin-top:5px}
+ #passage>button{width:34px;height:35px}
+ #passage{gap:2px}#works button{width:20px;height:34px}
+ #works button:before{width:12px;height:12px}
+ #works button:after{width:16px;height:16px}
+ #galleryMake svg,#entryTools svg{display:none}
+ #galleryMake #startBell{bottom:calc(100% + 5px);height:33px}
+}
+@media(max-height:540px) and (min-width:541px) and (max-width:730px){
+ #galleryFoot{grid-template-columns:1fr 1fr;gap:2px}
+ #passage{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%)}
+ #roomRail{bottom:max(calc(74px + 3vh),var(--minFloor,0px))}
+ #wallTitle{font-size:18px}
+ #galleryMake #makeWork{padding:0 10px}
+ #galleryMake{gap:9px}
+ #galleryMake #startBell{bottom:calc(100% + 39px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #cover button,#cover button:before,#cover button:after,#cover button svg{transition:none}
+}
+
+@media(max-height:479px) and (max-width:540px){
+ #galleryHead,[data-scene=intro] header{height:34px}
+ #signature{font-size:28px}
+ #entryTools{top:33px}
+ #roomRail{top:71px;bottom:var(--minFloor)}
+ #galleryFoot{gap:4px;bottom:7px}
+ #wallLine{font-size:9px}
+ #wallTitle{font-size:20px;margin-top:3px}
+ #passage>button,#works button{height:31px}
+ #galleryMake #makeWork,#galleryMake button{height:36px}
 }
 </style>
 </head>
@@ -999,16 +1092,30 @@ body.exercise header{justify-content:flex-end}
  <button id="info" class="icon" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 11v5m0-9v.7" stroke-width="2"/></svg></button>
  </nav>
 </header>
-<section id="cover">
- <div class="galleryPage">
-  <div class="title"><h1>Still <em>Warm</em></h1><p id="dedication"></p></div>
-  <button id="startBell">
-    <img id="bellDetail" alt=""><span class="bellLine"><small id="firstLight"></small><strong id="offerTitle"></strong></span><span id="offerAction"></span>
-   </button>
-   <div class="galleryIntro"><div><h2 id="galleryTitle"></h2><p id="howStart"></p></div>
-   <div class="galleryControls"><button id="openProject"></button><button id="arrange" class="accent"></button></div></div>
-  <div id="works"></div>
-  <div class="byLine"><span id="credit"></span><span id="rights"></span></div>
+<section id="cover" aria-roledescription="carousel">
+ <div id="galleryHead">
+  <h1 id="signature">Still <em>Warm</em></h1>
+  <div id="entryTools">
+   <button id="openProject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h6l2 3h10v3M3 18l3-7h16l-3 8H3z"/></svg><span></span></button>
+   <button id="arrange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L17 3l4 4L9 19zM14.5 5.5l4 4M5 15l4 4"/></svg><span></span></button>
+  </div>
+ </div>
+ <div id="roomRail"></div>
+ <div id="galleryFoot">
+  <div id="wallLabel" aria-live="polite" aria-atomic="true">
+   <div id="wallLine"><span id="wallArtist"></span><i></i><span id="wallYear"></span></div>
+   <h2 id="wallTitle"></h2>
+  </div>
+  <div id="passage">
+   <button id="backWork"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M30 12H2m10-9-10 9 10 9"/></svg></button>
+   <div id="works"></div>
+   <button id="nextWork"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h28M20 3l10 9-10 9"/></svg></button>
+  </div>
+  <div id="galleryMake">
+   <button id="startBell" hidden></button>
+   <button id="lookGlass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9V6a4 4 0 0 1 8 0v3M8 13v6q4 2 8 0v-6M5 9C3 10 2 11 2 12c0 2 4 3 10 3s10-1 10-3c0-1-1-2-3-3M5 12V9H2"/></svg><span></span></button>
+   <button id="makeWork"><span></span><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h24m-9-9 9 9-9 9"/></svg></button>
+  </div>
  </div>
 </section>
 <div id="dials" hidden>
@@ -82688,8 +82795,9 @@ varying float cap;
 uniform sampler2D surface,band,previous,belt;
 uniform vec2 dimensions,ramp;
 uniform vec4 foot,tip;
-uniform float profileId,frost,crownScale,kind,dose,breadth,wall,seedling,historyLayer;
-uniform vec2 joints;
+uniform float backSlope,profileId,frost,crownScale,kind,dose,breadth,wall,seedling,historyLayer;
+uniform vec2 joints,endRadii;
+uniform vec4 footfall;
 uniform vec4 contactMarks[5];
 float unit(float v){return clamp(v,0.,1.);}
 float square(float v){return v*v;}
@@ -82708,7 +82816,7 @@ float noiseAt(vec2 p){
 vec3 through(vec2 uv,float blur,vec3 room){
  if(historyLayer<.5)return room;
  float r=max(.45,blur);
- float m=max(0.,log2(r));
+ float m=max(.14,log2(r));
  vec4 b=textureLod(previous,uv,m);
  if(r>1.0){
   vec2 d=r/dimensions;vec2 off=d*vec2(.5,.86603);
@@ -82730,6 +82838,10 @@ void main(){
  float body=noiseAt(5.1*p+.92*pool)-.5;
  float cord=noiseAt(vec2(p.x*2.2,h*48.+2.6*body)+.69*rr.y)-.5;
  float fine=noiseAt(101.*p+rr)-.5;
+ // Fine drawn threads follow the rotation of the gather. Limit their
+ // contrast when they become too small to resolve.
+ float filaments=sin(522.*h+4.*rr.y+16.*body+3.*cord)*(.5+.5*sin(123.*h+6.*rr.x+seedling));
+ filaments*=smoothstep(52.,185.,breadth);
  float speck=hash(floor(vec2(fract(lathe.x)*1501.,h*832.)))-.5;
  float marbled=step(4.5,kind);
  float mineral=step(3.5,kind)-marbled;
@@ -82754,29 +82866,56 @@ void main(){
   t=mix(t,smoothstep(.32,.66,layer),.55*shape*(1.-step(5.5,profileId)));
  }
  float a=mix(foot.a,tip.a,t);
- vec3 hue=sqrt(mix(foot.rgb*foot.rgb,tip.rgb*tip.rgb,t*tip.a/max(.0001,a)));
+ float proportion=t*tip.a/max(.0001,a);
+ vec3 hue=sqrt(mix(foot.rgb*foot.rgb,tip.rgb*tip.rgb,proportion));
+ // Light scatters through the colour gradient in opal. Keep the middle
+ // luminous without whitening the amber at the heel.
+ hue=mix(hue,mix(foot.rgb,tip.rgb,proportion),.72*opal);
  vec4 grain=texture2D(band,vec2(unit(h*crownScale+flow*.81),.5));
  float load=unit(grain.a*(.75+.46*dose));
  float strength=unit(ramp.x*a);
- float fog=unit(ground+(.20*opal+.04*marbled+.075*mineral)*(1.-clean));
- // Tint alone does not block the view. A dense area on a surrounding
- // wall is satin and can be polished through, leaving its colour in place.
- fog=max(fog,globe*unit(1.08*strength+.58*load)*(1.-clean));
- float satin=unit(.56*opal+.32*mineral+.09*marbled+.31*strength*(1.-globe)+.10*globe);
- float rough=unit(fog+satin*(1.-clean)*(1.-fog));
+ // Scattering in the material and roughness of the face are distinct.
+ // A dense heel diffuses its surroundings but still catches a long reflection.
+ float colourCloud=globe*unit(.97*strength+.52*load)*(1.-clean);
+ float fog=max(ground,colourCloud*(.69+.27*colourCloud));
+ fog=unit(fog+(.19*opal+.025*marbled+.08*mineral)*(1.-clean));
+ float satin=.27*opal+.36*mineral+.066*marbled+.038*strength;
+ float rough=unit(ground+(.52*colourCloud*colourCloud+satin)*(1.-ground)*(1.-clean));
  vec3 n=normalize(N);
- n=normalize(n+vec3(.014*body+.009*cord,.011*cord+.012*body,0.)*(1.-rough));
+ n=normalize(n+vec3(.017*body+.008*cord,.012*cord+.009*body+.002*filaments,0.)*(1.-rough));
  float face=unit(n.z),edge=1.-face;
  vec3 reflected=reflect(vec3(0.,0.,-1.),n);
  float side=dot(n,normalize(vec3(-.64,.72,.28)));
  float bevel=peak(min(h,1.-h),.013);
  float light=unit(.52+.48*side);
- vec3 air=vec3(.978,.98,.986)+.022*side-.025*edge+.014*body;
+ float clear=1.-rough;
+ float transmit=1.-.55*opal-.965*mineral-.64*marbled;
+ // The second edge moves oppositely to the near one as the vessel is
+ // tipped. Its apparent width changes with the profile and foreshortening.
+ float farRadius=mix(endRadii.x,endRadii.y,step(.5,h));
+ float rear=h-backSlope*max(axis.z,0.)*length(localPoint.xz);
+ float src=abs(rear-step(.5,rear));
+ float rimWidth=.005+.005*rough+.007*abs(backSlope);
+ float rearRim=peak(src,rimWidth)*smoothstep(.008,.027,min(h,1.-h))
+                *smoothstep(.22,.64,cap)*clear*transmit*smoothstep(.46,.81,farRadius)
+                *(1.-fog)*(.35+.65*globe);
+ float footLine=peak(h,.042);
+ vec3 air=vec3(.976,.986,.989)+.029*side-.073*edge+.012*body;
+ air+=.016*peak(h-.55,.26)+.019*peak(face-.59,.11);
+ // Oblique rays see more displacement. Return to the registered position
+ // at grazing incidence to avoid a bright seam across joined components.
  vec2 eye=gl_FragCoord.xy/dimensions;
- vec2 offset=(-.084-.073*edge)*n.xy*vec2(1.,.66)+vec2(body*.008,cord*.005);
- vec3 back=through(eye+offset*breadth/dimensions*smoothstep(0.,.36,face),
-         breadth*(.0065*fog+.27*fog*fog),air);
- float reveal=(.97-.54*opal-.94*mineral-.71*marbled)*(1.-.69*fog*fog)*(1.-.47*load);
+ vec2 offset=-(.048+.136*edge)*n.xy*vec2(1.,.72)+vec2(body*.007,cord*.003);
+ vec2 ray=eye+offset*breadth/dimensions*smoothstep(.04,.36,face);
+ vec3 roomLight=air;
+ // The foot of the piece inside a clear cover still touches the floor.
+ if(cover&&footfall.z>0.){
+  vec2 q=(ray-footfall.xy)*dimensions/footfall.z;
+  q.y/=.041+.78*abs(footfall.w)+.1*fog;
+  roomLight*=1.-.21*exp(-dot(q,q))-.13*exp(-dot(q*vec2(1.2,2.3),q*vec2(1.2,2.3)));
+ }
+ vec3 back=through(ray,breadth*(.002*fog+.316*fog*fog),roomLight);
+ float reveal=(.997-.52*opal-.94*mineral-.69*marbled)*(1.-.84*fog*fog)*(1.-.35*load);
  vec3 lit=mix(air,back,reveal);
  vec3 base=vec3(1.);
  if(kind>.5&&kind<1.5)base=vec3(.944,.928,.907);
@@ -82784,62 +82923,97 @@ void main(){
  else if(kind>2.5&&kind<3.5)base=vec3(.91,.201,.039);
  else if(mineral>.5)base=vec3(.294,.313,.31);
  else if(marbled>.5)base=mix(vec3(.05,.20,.22),vec3(.78,.33,.134),smoothstep(.5,.69,layer));
- float path=.99+.37*edge+.19*edge*edge+.07*(1.-light)+.15*bevel+.11*body;
- // Absorption is strongest where the sightline skims a wall.
+ // Approximate the longer absorption path across the return at the lip,
+ // with luminous colour where light passes straight through a thin wall.
+ float rim=unit(.25*edge+.86*square(edge)+.74*bevel+.55*rearRim+.22*footLine);
+ float path=.74+.12*marbled+.61*rim+.21*edge+.055*(1.-light)+.052*body+.023*cord;
+ float depth=unit(strength*(1.+.17*rim));
  vec3 tone=pow(max(vec3(.008),hue),vec3(path));
- if(glass>.5)base=mix(vec3(1.),tone,1.-pow(1.-strength,1.19));
- else base=mix(base,tone,unit(strength*1.08));
- base=mix(base,pow(max(vec3(.007),grain.rgb),vec3(path)),load*(.94-.28*mineral));
+ if(glass>.5){
+  vec3 dye=mix(vec3(1.),max(vec3(.008),hue),depth);
+  base=pow(dye,vec3(path+.16*depth));
+ }else base=mix(base,tone,unit(strength*1.09));
+ base=mix(base,pow(max(vec3(.007),grain.rgb),vec3(path+.08)),load*(.94-.28*mineral));
  float pigment=unit(strength+load+1.-glass);
  float saturation=unit((max(base.r,max(base.g,base.b))-min(base.r,min(base.g,base.b)))*1.21);
  float hotFoot=globe*unit((hue.r-hue.g)*2.-.35)*strength;
  float warmth=peak(face-.46,.43);
  vec3 col=base*lit;
- col*=1.+pigment*(.18*(light-.63)+.054*body+.046*(pool-.5)+.02*cord-.105*edge+.055*warmth);
- col+=vec3(.10,.08,.045)*pigment*warmth*(.42+.58*light)*base;
- if(marbled>.5)col=mix(col,vec3(.93,.71,.48),.34*vein);
+ col*=1.+pigment*(.15*(light-.57)+(.051*body+.054*(pool-.5)+.028*cord)*(1.-.57*opal)-.16*edge+.14*warmth);
+ col+=vec3(.096,.075,.034)*pigment*warmth*(.42+.58*light)*base;
+ // A low-angle coloured return from beneath the wall.
+ col+=.083*base*transmit*peak(h-.10,.104)*(.42+.58*face);
+ if(marbled>.5){
+  col=mix(col,vec3(.93,.71,.48),.32*vein);
+  col*=1.+.086*cord+.061*fine+.028*speck;
+ }
  if(mineral>.5){
   float pit=smoothstep(.63,.84,.65*noiseAt(p*87.)+.35*noiseAt(p*21.));
   col=col*(1.-.78*pit)+.18*body+.16*fine+.095*speck+.081*(pool-.5);
  }
- // Frost softens highlights and drains contrast first. Polish restores a
- // sharply focused view of the insert without changing the pigment record.
- vec3 milk=mix(vec3(.77,.811,.84),vec3(1.,.99,.975),light);
- col=mix(col,mix(milk,base,.55*pigment),fog*(.51-.38*strength));
- col=mix(col,base*vec3(1.04,.65+.44*h,.51+.5*h),hotFoot*.71);
- col*=1.-.08*opal*(1.-saturation)*(.84-.6*light)-.07*opal*(1.-h);
- col+=.045*pow(1.-edge,3.)*vec3(1.,.38,.08)*saturation*opal;
- col+=rough*(fine*.03+speck*.031+body*.016);
- col+=.059*opal*vec3(1.,.94,.87)*light;
- // A pale room with two tall, uneven windows and a narrow dark mullion.
- float framing=peak(reflected.z+.345,.115+.22*rough)*peak(reflected.y,.86);
- float broad=peak(reflected.z+.235,.43+.27*rough)*peak(reflected.y-.09,1.28);
- float box=peak(reflected.z-.188,.20+.42*rough)*peak(reflected.y-.22,1.13);
- float thin=peak(reflected.z-.39,.042+.15*rough)*peak(reflected.y,.78);
- float window=(.30*broad+.26*box+.35*thin)*(.76-.28*n.x);
- float overhead=pow(unit(dot(reflected,normalize(vec3(-.15,.91,.42)))),9.);
- float fresnel=.055+.79*pow(edge,4.);
- float gloss=(1.-.91*rough);
- float sheen=(window+overhead*.55)*gloss+.19*rough*unit(.35+side)*edge;
- col*=1.-(.146*framing+.18*edge*edge)*gloss;
- col-=vec3(.069,.038,.019)*edge*gloss;
- col=mix(col,vec3(1.),unit(sheen*(.69+.3*gloss)+fresnel*(.38+.26*light)));
- col+=.074*gloss*peak(edge-.56,.085)*(.65+.35*light);
- col+=.065*gloss*bevel;
- col-=.042*rough*peak(1.-h,.16)*(1.-bevel);
- col+=vec3(.068,.06,.05)*peak(h-.06,.05)*saturation*(1.-edge);
- col=mix(col,vec3(.998,.998,.992),(.10+gloss*.36)*globe*box*peak(h-.51,.62)*(1.-.6*fog));
+ // A polished opening removes the local scatter without erasing pigment.
+ vec3 milk=mix(vec3(.75,.795,.82),vec3(1.,.99,.975),light);
+ col=mix(col,mix(milk,base,.50*pigment),fog*(.52-.34*strength));
+ col=mix(col,base*vec3(1.15,.90+.52*h,.48+.44*h),hotFoot*.59);
+ // Orange passes amber light at low concentrations above the ruby foot.
+ col+=vec3(.17,.052,-.24)*hotFoot*3.2*(1.-strength);
+ col*=1.-.12*opal*(1.-saturation)*(.94-.69*light)-.078*opal*(1.-h);
+ col+=opal*(.059*light+.015*body+.025*(pool-.5))*vec3(1.,.94,.87);
+ col+=opal*strength*(.075+.035*warmth)*base*(1.-h);
+ col+=opal*vec3(.068,.045,-.112)*peak(h-.30,.43)*unit((hue.r-hue.b)*1.26);
+ col+=rough*(fine*.057+speck*.063+body*.025)+clear*(.009*filaments+.008*fine);
+ col*=1.-(.085+.053*transmit)*rim-.066*footLine;
+ col-=vec3(.052,.022,.013)*edge*edge*transmit*clear*(1.-pigment);
+ col*=1.-.14*rearRim;
+ col+=rearRim*vec3(.06,.065,.06)*(.8+.2*side);
+ // Two tall studio windows, unequal widths and a dark return beyond
+ // the white cards. View-space reflections glide over object-space cords.
+ float rx=reflected.x,ry=reflected.y,rz=reflected.z;
+ float aa=.014+min(.055,fwidth(rz)*.55);
+ float spread=aa+rough*.27;
+ float height=1.-smoothstep(.54-.2*rough,.91+.07*rough,abs(ry-.06));
+ float window=peak(rz+.29,.52+spread)*height;
+ float pane=1.-smoothstep(.094,.112+spread,abs(rz+.36+.054*rx));
+ float stripe=peak(rz+.145,.032+.34*spread);
+ float card=peak(rz+.676,.063+spread*.61);
+ float flag=peak(rz+.784,.094+spread)*height;
+ float softbox=height*(.42*pane+.31*stripe+.23*card)*(.85-.17*rx);
+ softbox*=smoothstep(.02,.22,h+.07*clear);
+ float ceiling=peak(ry-.89,.123+spread)*peak(rz-.372,.36+spread);
+ float overhead=pow(unit(dot(reflected,normalize(vec3(-.22,.85,.43)))),12.);
+ float glint=pow(unit(dot(reflected,normalize(vec3(.49,.61,.625)))),165.);
+ float fresnel=.037+.74*pow(edge,4.);
+ float gloss=clear*(.96-.42*rough);
+ float sheen=(.25*window+softbox+overhead*.44+ceiling*.51+.69*glint)*gloss;
+ sheen+=.15*rough*unit(.35+side)*edge;
+ col*=1.-(.134*flag+.142*edge*edge)*clear;
+ col=mix(col,vec3(1.,1.,.996),unit(sheen+fresnel*(.33+.2*light)*clear));
+ col+=.072*gloss*peak(edge-.62,.073)*(.65+.35*light);
+ col+=.073*gloss*peak(edge-.79,.063)*(.55+.45*light);
+ col+=.092*gloss*bevel;
+ // Tiny entrapped air seeds: a dark upper arc and a lower glint. The
+ // integer cell count wraps continuously around the lathe seam.
+ vec2 cells=lathe*vec2(142.,72.);
+ vec2 id=floor(cells);
+ float present=smoothstep(.976,.997,hash(id+seedling));
+ if(present>0.){
+  vec2 d=fract(cells)-.5;
+  d.x*=1.3;
+  float radius=length(d);
+  float seed=peak(radius-.22,.115);
+  col+=present*clear*seed*(.28-.52*smoothstep(-.14,.14,d.y))*smoothstep(61.,162.,breadth);
+ }
  if(cap<.999){
-  float lip=smoothstep(.91,.964,cap);
-  // A thicker cut rim and a softly coloured return of the far wall.
+  float lip=smoothstep(.912,.963,cap);
   float hollow=step(.99,h)*(1.-marbled*.68)*(1.-mineral);
   float inner=.5+.5*dot(normalize(mat3(viewMatrix)*axis),vec3(0.,0.,1.));
-  vec3 bowl=base*(.71+.19*(1.-cap)+.115*inner)+.041;
-  bowl*=1.-.175*peak(cap-.88,.26)*hollow;
-  bowl+=.11*peak(cap-.72,.30)*(.45+.5*inner);
+  vec3 bowl=base*(.78+.11*(1.-cap)+.18*inner)+.041;
+  bowl*=1.-.25*peak(cap-.88,.23)*hollow;
+  bowl+=.125*peak(cap-.71,.25)*(.45+.5*inner);
+  bowl=mix(bowl,lit*sqrt(base),.21*transmit*clear);
   col=mix(mix(col*.86,bowl,hollow),col,lip);
-  col+=.112*peak(cap-.963,.044);
-  col-=.115*peak(cap-.9,.035);
+  col+=.154*peak(cap-.964,.032);
+  col-=.114*peak(cap-.907,.027);
  }
  float joint=joints.x*peak(h,.095)+joints.y*peak(h-1.,.105);
  float seat=0.;
@@ -82881,11 +83055,27 @@ void main(){
  float fade=max(0.,-v.y);
  vec2 mirror=q+vec2(0.,2.*max(0.,base.y-pixel.y))/crop;
  vec4 echo=textureLod(image,mirror,1.+min(fade*3.,4.));
- room=mix(room,echo.rgb+(1.-echo.a)*room,.205*gauss(fade*1.62)*smoothstep(.0,.13,-v.y));
- room*=1.-.084*shadow-.22*contact-.165*seat-.035*penumbra;
- vec2 dx=dFdx(q)*.254,dy=dFdy(q)*.254;
- vec4 art=.25*(textureLod(image,q+dx+dy,0.)+textureLod(image,q-dx+dy,0.)
-             +textureLod(image,q+dx-dy,0.)+textureLod(image,q-dx-dy,0.));
+ room=mix(room,echo.rgb+(1.-echo.a)*room,.29*gauss(fade*1.32)*smoothstep(.0,.085,-v.y));
+ // Broken pool of transmitted colour just beyond the contact ellipse.
+ vec2 heel=(base.xy+vec2(.54*pixel.x-.54*base.x,.12*base.z)-origin)/crop+.5;
+ vec4 bounce=textureLod(image,heel,3.6);
+ float pool=gauss((v.x-.15)*.93)*gauss((v.y+.065)/(.103+d*.61));
+ room*=1.-.175*pool*max(vec3(0.),bounce.a-bounce.rgb);
+ room+=.036*gauss((abs(v.x)-.82)*6.)*gauss((v.y+.13)/(.058+d*.5));
+ room*=1.-.073*shadow-.187*contact-.133*seat-.052*penumbra;
+ // A rotated sample grid resolves four different phases of either axis.
+ // Smooth the contour along its tangent, leaving grain in the body sharp.
+ vec2 pixelSize=vec2(dFdx(q.x),dFdy(q.y));
+ vec2 u=pixelSize*vec2(.14,.42),w=pixelSize*vec2(.42,-.14);
+ vec4 a=textureLod(image,q+u,0.),b=textureLod(image,q-u,0.);
+ vec4 c=textureLod(image,q+w,0.),e=textureLod(image,q-w,0.);
+ vec4 art=.25*(a+b+c+e);
+ if(art.a>.001&&art.a<.999){
+  vec2 gradient=vec2(.14,.42)*(a.a-b.a)+vec2(.42,-.14)*(c.a-e.a);
+  vec2 along=pixelSize*vec2(gradient.y,-gradient.x)/max(.001,length(gradient));
+  vec4 sweep=.5*(textureLod(image,q+along,.44)+textureLod(image,q-along,.44));
+  art=mix(art,sweep,.38);
+ }
  gl_FragColor=vec4(art.rgb+(1.-art.a)*room,1.);
 }`;
 
@@ -82973,7 +83163,8 @@ class Daylight{
   if(!mesh){
    const props={dimensions:new T.Vector2(),ramp:new T.Vector2(),joints:new T.Vector2(),contactMarks:Array.from({length:5},()=>new T.Vector4(0,0,0,0)),foot:new T.Vector4(),tip:new T.Vector4(),
     surface:null,belt:null,band:viewTexture(s.frit.lookup(s.stretch),256,1),previous:null,
-    profileId:s.form,crownScale:1,kind:s.material,dose:s.density,breadth:0,wall:isCover(p)?(lid?1:1+s.form):0,frost:0,seedling:(s.spin%tau)*.42+.15*(s.form+1),historyLayer:0};
+    footfall:new T.Vector4(),endRadii:new T.Vector2(sectionOf(s,0),sectionOf(s,1)),
+    profileId:s.form,backSlope:0,crownScale:1,kind:s.material,dose:s.density,breadth:0,wall:isCover(p)?(lid?1:1+s.form):0,frost:0,seedling:(s.spin%tau)*.42+.15*(s.form+1),historyLayer:0};
    const mat=new T.ShaderMaterial({
     uniforms:Object.fromEntries(Object.entries(props).map(([k,value])=>[k,{value}])),
     vertexShader:daylightVertex,fragmentShader:daylightFragment,blending:T.NoBlending
@@ -83058,6 +83249,8 @@ class Daylight{
    mesh.position.copy(o);mesh.rotation.copy(rot);if(a.flip)mesh.rotateX(Math.PI);
    a.cx=w*.5+o.x;a.cy=center-o.y;a.r*=fit;a.l*=fit;a.factor*=fit;
    mesh.scale.set(a.r,a.l,a.r);mesh.updateMatrixWorld(true);
+   // Separation of the two projected edges, in axial UV units.
+   mesh.material.uniforms.backSlope.value=(a.flip?-2:2)*si/co*a.r/a.l;
    const joins=mesh.material.uniforms.joints.value;
    joins.set(+(!!(a.flip?a.topJoin:a.bottomJoin)),+(!!(a.flip?a.bottomJoin:a.topJoin)));
    if(view.lifted&&(p.id===view.lifted||a.cap?.it.id===view.lifted))continue;
@@ -83076,6 +83269,14 @@ class Daylight{
   const frame={boxes,visible,levels:levels.filter(a=>a.length),w,h,center,
    cw:Math.ceil(rad*fit*2.4+16),ch:Math.ceil((top-bottom)*fit*1.10+18),
    base:new T.Vector3(foot.x,foot.y+h/2-center,Math.max(low.r*.33,extent,8)),si};
+  // A contact ellipse for the interior is projected through the glass,
+  // separately from the outermost footprint on the studio floor.
+  const inside=visible.filter(a=>!isCover(a.it)&&a.b<low.b+.001);
+  if(inside.length){
+   const inner=inside.reduce((x,y)=>x.r>y.r?x:y),v=inner.flip?1:0;
+   const point=inner.mesh.localToWorld(new T.Vector3(coldShift(inner.it.s,v,inner.it.s.spin%tau),v-.5,0));
+   frame.inner=new T.Vector3(.5+point.x/frame.cw,.5+point.y/frame.ch,inner.r*Math.max(.26,sectionOf(inner.it.s,v)))
+  }
   if(!save){this.frame=frame;collection.boxes=boxes}
   return frame
  }
@@ -83100,6 +83301,8 @@ class Daylight{
    for(const a of level){
     const u=a.mesh.material.uniforms;
     u.previous.value=prev;u.historyLayer.value=+(!!j&&a.it.role!=='bud');u.breadth.value=a.r*aa;
+    if(frame.inner)u.footfall.value.set(frame.inner.x,frame.inner.y,frame.inner.z*aa,si);
+    else u.footfall.value.set(0,0,0,0);
     u.dimensions.value.set(nx,ny);this.scene.add(a.mesh)
    }
    r.render(this.scene,cam);
@@ -83678,7 +83881,7 @@ function changed(continuing=false){
   guide={x:cx+pt.x*r,y:cy+pt.y*l};
  }
  $('cover').hidden=!intro;$('footer').hidden=intro;
- document.body.dataset.scene=stage();
+ document.body.dataset.scene=stage();if(intro){hall.direct=false;hall.snap()}
  if(stage()==='window'){
   turntable.reset();turntable.focused=innerWidth<=820;clock=0;collection.lastDraw=''
  }
@@ -83696,7 +83899,7 @@ function begin(form=0,material=0,plan=null){
  localise();changed()
 }
 function advance(){
- if(intro){sketch.start(4);return}
+ if(intro){hall.enter();return}
  if(stage()==='window'){sketch.open();return}
  if(s.ready)go=true
 }
@@ -83715,8 +83918,8 @@ function modal(mode){
  let ask=mode==='reset';
  label('dialogTitle',ask?say('Start over?','重新开始？'):say('Still Warm','余温'));
  $('copy').innerHTML=ask?say('<p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>'):
- say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Try one continuous stroke on the frosted Bell. Lift to finish, then turn both versions together. Or choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning alone. Tap Turn once or press T to keep the pipe turning between steps. Tap Stop or press T again for manual control. Drag or hold an arrow key to turn by hand. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it or attach it to the side. Invert the top piece to rest it on the one below. With a Veil, it can hang from the lid. Lift the Veil to lift both. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Tap Spin or press Space to rotate continuously. Drag to change the angle and release to resume. Pause stops the spin. Front resets the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Image saves a picture. Select Study to keep a version as A, compare with B and save editable glass and notes. Reopen your file from the gallery.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Download a study before closing the page.</small>',
- '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>先在钟罩雾面上一笔抛光，松手即完成，再同步旋转两件习作。也可选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和滚圆只需转动吹管。点一下“转动”或按 T，换工位时吹管也会一直转。点“停转”或再按一次 T 即可停下。也可手动拖动或按住左右方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入或侧接。最上方的构件可倒置在下方构件上。加上薄幕后，最上方的构件可从盖顶悬挂，随薄幕一起提起。也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。点“自动转动”或按空格即可持续旋转。拖动调整角度，松手后继续转。点“暂停”停下，点“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。“图片”保存照片。选“习作”保留 A，与 B 对照，保存可编辑的习作和笔记。在作品廊可重新打开文件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面前请下载习作。</small>');
+ say('<p>A glassblowing study by Jérémie Thircuir, for Zhao Jinya. Inspired by the red foot and the grain glimpsed through <i>Becoming Light</i> (2025).</p><p>Slide between the photographs or use the left and right arrow keys. Choose View in glass to turn a study, or Sketch &amp; blow to make it. On <i>Blurred Flower Shadow</i>, choose Polish a Bell. Try one continuous stroke on the frosted Bell. Lift to finish, then turn both versions together. Or choose a work or Free composer. Draw one side or a closed outline. Each form has its own colour, from foot to crown. Tap the reference to enlarge it. Select a piece and blow it, then return to the sketch for the next.</p><p>Gather and round by turning alone. Tap Turn once or press T to keep the pipe turning between steps. Tap Stop or press T again for manual control. Drag or hold an arrow key to turn by hand. Blow the first bubble at the bench. While shaping, moving the mouse also turns the pipe. Hold Space for air, G to reheat or M to roll on steel. Keep turning. V switches views. Right-drag to look around. Drag across the steel to lay down grains, or move with A and D and hold Space. Keys 1–6 change colour. Press Z to undo. Roll the bubble through the grains, then fuse. In the cold shop, drag directly on the glass or use the arrows and Space. Enter confirms a finish.</p><p>At the window choose a piece with ‹ ›. Stack it, enclose it or attach it to the side. Invert the top piece to rest it on the one below. With a Veil, it can hang from the lid. Lift the Veil to lift both. Bells and Veils surround the entire group. Frost or polish it in place. Drag to rotate or tilt the whole study. Choose Move to reposition a piece. At a side view, Move returns to the front. Tap Spin or press Space to rotate continuously. Drag to change the angle and release to resume. Pause stops the spin. Front resets the view. Expand hides the editing tools. The reverse views are imagined. Z undoes an edit. Image saves a picture. Select Study to keep a version as A, compare with B and save editable glass and notes. Reopen your file from the gallery.</p><small>Independent game study · Imagined studio and maker. Heat, timing and optics are interpreted. The photographs show Zhao Jinya’s work. The editable sketches and forming steps are our interpretations. Download a study before closing the page.</small>',
+ '<p>Jérémie Thircuir 为赵瑾雅创作的玻璃吹制习作。灵感来自《Becoming Light》（2025）底部的红色与若隐若现的颗粒。</p><p>左右滑动或按左右方向键浏览作品。点“玻璃预览”转动习作，或点“画稿与吹制”开始创作。在《花影》中点“抛光钟罩”，在雾面上一笔抛光，松手即完成，再同步旋转两件习作。也可选择作品或自由创作。画一条侧边或闭合的轮廓。每个构件都能独立调整底部和顶部颜色。点按参考图可放大。一次吹制一个构件，再回到草图继续。</p><p>取料和滚圆只需转动吹管。点一下“转动”或按 T，换工位时吹管也会一直转。点“停转”或再按一次 T 即可停下。也可手动拖动或按住左右方向键。滚圆后在工作凳吹出初泡。塑形时移动鼠标也可转动吹管。空格吹气，G 回热，M 滚料，V 切换视角。右键拖动环视。在钢板上拖动撒料，或按 A、D 选择位置，按住空格撒料。数字 1 至 6 换色，Z 撤销。冷加工时，在玻璃上拖动，或用方向键移动并按空格。按回车确认。</p><p>在窗边用 ‹ › 选择构件。钟罩和薄幕始终罩在整件作品外面。可以叠放、嵌入或侧接。最上方的构件可倒置在下方构件上。加上薄幕后，最上方的构件可从盖顶悬挂，随薄幕一起提起。也可直接喷砂或抛光。拖动可旋转或俯仰整件作品。选“移动”调整构件，侧视时会回到正面。点“自动转动”或按空格即可持续旋转。拖动调整角度，松手后继续转。点“暂停”停下，点“正面”恢复原视角。“放大”隐藏编辑工具。背面为想象的效果。Z 撤销。“图片”保存照片。选“习作”保留 A，与 B 对照，保存可编辑的习作和笔记。在作品廊可重新打开文件。</p><small>独立游戏习作 · 工房与人物为虚构。工艺、时间、光学效果均为模拟。照片展示赵瑾雅的作品，可编辑的草图与制作方式为我们的创作设想。关闭页面前请下载习作。</small>');
  if(back)$('copy').innerHTML=say('<p>Back to sketch discards only this attempt. Your drawings and finished pieces stay in place.</p><p>Start over clears all studies and notes on this page. Your downloaded files stay on your device.</p>','<p>返回草图只放弃这次尝试，保留草图和已完成的构件。</p><p>重新开始将清除本页的习作和笔记，已下载的文件仍在设备上。</p>');
  btn('cancel',say('Cancel','取消'),ask);btn('primary',ask?say('Start over','重新开始'):say('Back','返回'),true,true);
  $('close').focus({preventScroll:true})
@@ -83875,9 +84078,20 @@ window.addEventListener('keydown',e=>{
   if(k==='Escape'){$('exitLight').click();return}
   if(k==='KeyV'||k==='KeyZ')return
  }
+ if(k==='Escape'&&!paused&&stage()==='window'&&hall.direct){sketch.home();return}
  if(k==='Escape'){if(!paused&&stage()==='window'&&turntable.focused){expandGlass();return}modal(paused?'':'about');return}
  if(paused)return;
  if(e.key==='Tab')return;
+ if(intro&&['ArrowLeft','ArrowRight','Home','End'].includes(k)){
+  e.preventDefault();
+  if(k==='Home'||k==='End')hall.go(k==='Home'?0:Plates.length-1);
+  else hall.go(hall.current+(k==='ArrowLeft'?-1:1));
+  $('works').children[hall.current].focus({preventScroll:true});
+  return
+ }
+ if(intro&&['Enter','Space'].includes(k)&&e.target.closest?.('#works,#roomRail')){
+  e.preventDefault();if(!e.repeat)hall.enter();return
+ }
  if(e.target.tagName==='SELECT')return;
  if(e.target.tagName==='INPUT'&&(k.startsWith('Arrow')||['Home','End','PageUp','PageDown'].includes(k)))return;
  if(stage()==='window'&&k==='Home'){e.preventDefault();turntable.front();return}
@@ -83895,7 +84109,7 @@ window.addEventListener('keydown',e=>{
  if(!['Space','Enter','KeyR','KeyG','KeyM','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'].includes(k))return;
  e.preventDefault();if(e.repeat)return;snd.unlock();
 
- if(intro){if(k==='Enter'||k==='Space')sketch.start(4);return}
+ if(intro){if(k==='Enter'||k==='Space')hall.enter();return}
  if(k==='Enter'){if(!studioStudy.guided)advance();return}
  if(stage()==='spread'&&k.startsWith('Digit'))$('paint'+(+k.slice(-1)-1)).click();
  if(stage()==='window'&&!editing()&&k==='Space'){playWalk();return}
@@ -84288,9 +84502,6 @@ const studioStudy={
  clear(){this.leave();this.files.clear()},
  localise(){
   const t={
-   firstLight:['A study in light   /   Blurred Flower Shadow','光的习作　/　花影'],
-   offerTitle:['How much green can you see through pink?','隔着粉色，你能看见多少绿色？'],
-   offerAction:['Polish a Bell  →','抛光钟罩  →'],openProject:['Open study','打开习作'],
    studyFile:['Save & notes','保存与笔记'],filesButton:['Study','习作'],bookFile:['Study','习作'],
    titleLabel:['Title','标题'],noteLabel:['Notes','笔记'],saveProject:['Save study ↓','保存习作 ↓'],
    still:['Save image','保存图片'],seePair:['Compare A and B','对照 A 和 B'],fromDisk:['Choose a study file','选择习作文件'],
@@ -84298,7 +84509,6 @@ const studioStudy={
    raiseText:['Crown','罩顶']
   };
   for(const [id,v] of Object.entries(t))label(id,say(...v));
-  if(!$('bellDetail').hasAttribute('src'))$('bellDetail').src=plateImages['b7-2'];
   info('endFile',say('Close','关闭'));info('bookFile',say('Save or compare studies','保存或对照习作'));
   info('filesButton',say('Save or compare studies','保存或对照习作'));
   if(this.guided)this.panel()
@@ -84426,7 +84636,7 @@ const studioStudy={
    const pair=this.meta.editA?{current:{...this.meta.before,yaw:view.yaw,pitch:view.pitch},before:view}:{current:view,before:this.meta.before};
    const contents=Folio.encode({...pair,title:this.title(),note:this.meta.note});
    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([contents],{type:'application/json'}));
-   link.download='Still-Warm-'+this.title().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,55)+'-10.json';
+   link.download='Still-Warm-'+this.title().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,55)+'-11.json';
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
    label('fileResult',say('Study prepared. Reopen the download from Gallery → Open study.','习作已准备好。可从“作品廊 → 打开习作”载入下载的文件。'))
   }catch(e){label('fileResult',say('This study could not be saved. Try a smaller composition.','无法保存，请尝试减少构件。'))}
@@ -84480,25 +84690,181 @@ $('crownLift').onpointerdown=()=>collection.remember();
 $('crownLift').onkeydown=e=>{if(!e.repeat&&/^(Arrow|Home|End|Page)/.test(e.key))collection.remember()};
 $('crownLift').oninput=e=>{collection.current.crownLift=+e.target.value;collection.sync()};
 
-// The same pieces, outlines and colours travel from paper to the hot shop.
+// One continuous rail of photographs. The order is independent of the saved
+// sketch indices. Measurements locate each rim, foot and centre in its print.
+const hang=[
+ // plate, top, base, centre, half-width, top and foot colours of the selector
+ [0,.128,.882,.506,.174,'#ad2034','#ffa528'],
+ [7,.183,.943,.506,.136,'#ffb459','#e73104'],
+ [3,.200,.862,.502,.137,'#ecdfe7','#c97187'],
+ [1,.225,.868,.501,.107,'#bbd8d6','#143a45'],
+ [4,.183,.835,.500,.109,'#292631','#b8a398'],
+ [6,.122,.895,.496,.118,'#913529','#68aaa8'],
+ [2,.112,.954,.509,.111,'#20b5d2','#af75bc'],
+ [5,.289,.930,.491,.153,'#e4e497','#488648']
+];
+const hall={
+ current:0,position:0,frame:0,drag:null,direct:false,
+ wrap(i){return (i%hang.length+hang.length)%hang.length},
+ distance(x){return this.wrap(x+hang.length/2)-hang.length/2},
+ get plate(){return hang[this.current][0]},
+ enter(preview=false){
+  if(!intro||paused||$('folio').open)return;
+  this.snap();
+  sketch.start(this.plate+4);
+  if(preview&&sketch.active&&collection.parts.length){sketch.preview();this.direct=true}
+ },
+ build(){
+  const rail=$('roomRail');
+  hang.forEach(([j,top,base,centre,half,hi,lo],i)=>{
+   const dot=document.createElement('button'),piece=document.createElement('div');
+   const img=new Image(),mat=document.createElement('span');
+   img.alt='';img.draggable=false;img.src=plateImages[Plates[j][0]];
+   const span=base-top;
+   mat.style.height=100/span+'%';mat.style.top=-100*top/span+'%';
+   img.style.transform='translateX('+(-100*centre)+'%)';
+   // The photographic wall disappears only outside the actual silhouette.
+   img.style.setProperty('--horizon',(base+.006)*100+'%');
+   img.style.setProperty('--head',(top-.008)*100+'%');
+   img.style.setProperty('--ceiling',Math.max(0,top-.096)*100+'%');
+   img.style.setProperty('--fade',Math.min(.998,base+.081)*100+'%');
+   mat.style.setProperty('--edge','37%');
+   img.onload=()=>mat.style.setProperty('--edge',Math.min(43,half*img.naturalWidth/(span*img.naturalHeight*1.04)*100+1)+'%');
+   mat.append(img);piece.append(mat);piece.className='hanging';piece.dataset.slide=i;
+   piece.setAttribute('aria-hidden','true');rail.append(piece);
+   dot.id='artStop'+i;dot.dataset.plate=j;dot.style.setProperty('--high',hi);dot.style.setProperty('--low',lo);
+   dot.onclick=()=>this.go(i);$('works').append(dot)
+  });
+  $('backWork').onclick=()=>this.go(this.current-1);
+  $('nextWork').onclick=()=>this.go(this.current+1);
+  $('makeWork').onclick=()=>this.enter();
+  $('lookGlass').onclick=()=>this.enter(true);
+  rail.onpointerdown=e=>{
+   if(this.drag||!e.isPrimary||e.button!==0||paused)return;
+   if(this.frame)cancelAnimationFrame(this.frame);this.frame=0;
+   const t=e.target.closest('[data-slide]');
+   this.drag={id:e.pointerId,at:this.position,x:e.clientX,y:e.clientY,prev:e.clientX,time:e.timeStamp,v:0,moved:false,slide:t?+t.dataset.slide:null};
+   rail.setPointerCapture(e.pointerId);rail.classList.add('pulling')
+  };
+  rail.onpointermove=e=>{
+   const d=this.drag;if(!d||e.pointerId!==d.id)return;
+   const delta=e.clientX-d.x;
+   if(Math.hypot(delta,e.clientY-d.y)>6)d.moved=true;
+   if(!d.moved)return;
+   d.v=.45*d.v+.55*(d.prev-e.clientX)/Math.max(8,e.timeStamp-d.time);d.prev=e.clientX;d.time=e.timeStamp;
+   this.position=d.at-delta/this.step;this.draw();
+  };
+  rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=e=>{
+   const d=this.drag;if(!d||e.pointerId!==d.id)return;
+   this.release();
+   if(e.type!=='pointerup')return this.go(this.current);
+   if(!d.moved&&d.slide!==null){
+    if(this.current===d.slide)this.enter(true);else this.go(d.slide);
+    return
+   }
+   const v=e.timeStamp-d.time>100?0:d.v;
+   const x=d.x-e.clientX;
+   let end=Math.round(this.position);
+   if(end===this.current&&(Math.abs(x)>Math.min(64,this.step*.17)||Math.abs(x)>10&&Math.abs(v)>.36))end+=Math.sign(x);
+   this.go(end)
+  };
+  let wheelAt=-1e4,amount=0,done=false;
+  $('cover').addEventListener('wheel',e=>{
+   if(e.ctrlKey||paused||this.drag)return;
+   e.preventDefault();
+   if(e.timeStamp-wheelAt>175){amount=0;done=false}
+   wheelAt=e.timeStamp;if(done)return;
+   const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+   amount+=d*(e.deltaMode===1?18:e.deltaMode===2?innerWidth:1);
+   if(Math.abs(amount)>22){done=true;this.go(this.current+Math.sign(amount))}
+  },{passive:false});
+  window.addEventListener('resize',()=>{if(intro)this.snap()});
+  window.addEventListener('blur',()=>{if(intro)this.snap()});
+  reduced.addEventListener?.('change',()=>this.snap())
+ },
+ release(){
+  const p=this.drag;this.drag=null;
+  const rail=$('roomRail');rail.classList.remove('pulling');
+  if(p&&rail.hasPointerCapture(p.id))rail.releasePointerCapture(p.id)
+ },
+ snap(){
+  this.release();if(this.frame)cancelAnimationFrame(this.frame);
+  this.frame=0;this.position=this.current;this.fit();this.draw()
+ },
+ go(i){
+  this.release();if(this.frame)cancelAnimationFrame(this.frame);
+  const prev=this.current;this.current=this.wrap(i);
+  const from=this.position,delta=this.distance(this.current-from);
+  if(prev!==this.current)this.caption(true);
+  if(reduced.matches||Math.abs(delta)<.001){this.snap();return}
+  const start=performance.now(),ms=clamp(405+Math.abs(delta)*205,360,860);
+  const slide=t=>{
+   const u=clamp((t-start)/ms);
+   this.position=from+delta*(1-(1-u)**4);
+   if(u>=1){this.snap();return}
+   this.draw();this.frame=requestAnimationFrame(slide)
+  };
+  this.frame=requestAnimationFrame(slide)
+ },
+ fit(){
+  if(!intro||$('cover').hidden)return;
+  const rail=$('roomRail'),passage=$('passage').getBoundingClientRect();
+  rail.style.setProperty('--minFloor',Math.max(0,innerHeight-passage.top+6)+'px')
+ },
+ draw(){
+  const rail=$('roomRail'),h=rail.clientHeight,w=rail.clientWidth;
+  if(!h||!w)return;
+  const narrow=w<=910&&innerHeight>540;
+  const size=Math.min(h*.89,w*(narrow?1.04:.94));
+  this.step=w*(narrow?.556:.475);
+  rail.style.setProperty('--size',size+'px');
+  for(let i=0;i<hang.length;i++){
+   const b=rail.children[i],x=this.distance(i-this.position),d=Math.abs(x);
+   if(d>1.53){b.hidden=true;continue}
+   const t=smooth(Math.min(d,1)),k=1-.414*t;
+   b.hidden=false;
+   b.style.transform='translate3d('+x*this.step+'px,'+size*.07*t+'px,0) scale('+k+')';
+   b.style.zIndex=String(20-Math.round(d*10));
+   b.style.opacity=String((1-.56*t)*clamp(1-(d-1)*2.08));
+   b.style.filter=t<.001?'none':'blur('+(t*5)+'px)';
+   b.classList.toggle('front',i===this.current)
+  }
+ },
+ caption(animate=false){
+  const [key,en,cn,year]=Plates[this.plate];
+  label('wallTitle',say(en,cn||en));label('wallYear',year);
+  label('wallArtist',say('Zhao Jinya','赵瑾雅'));
+  const bell=key==='b7-2';$('startBell').hidden=!bell;
+  $('cover').classList.toggle('bellWork',bell);
+  Array.from($('works').children).forEach((b,i)=>{
+   const active=this.current===i;
+   b.tabIndex=active?0:-1;b.setAttribute('aria-pressed',String(active));
+  });
+  if(animate)this.fit();
+  if(animate&&!reduced.matches)$('wallLabel').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
+ }
+};
 function gallery(){
  studioStudy.localise();
- label('edition',say('Glass study    /    10','玻璃习作    /    10'));
- label('dedication',say('For Zhao Jinya','余温　·　为赵瑾雅而作'));
- label('galleryTitle',say('Gallery','作品廊'));
- label('howStart',say('Choose a work to recreate, or begin with a blank sheet.','选择一件作品重新创作，或从一张白纸开始。'));
- label('arrange',say('Free composer  ↗','自由创作  ↗'));
- label('credit',say('A game by Jérémie Thircuir','游戏创作  Jérémie Thircuir'));
- label('rights',say('Artworks by Zhao Jinya  ·  An independent study','作品  赵瑾雅  ·  独立创作习作'));
- const root=$('works');
- if(root.dataset.lang===String(zh))return;
- root.dataset.lang=String(zh);root.replaceChildren();
- Plates.forEach(([key,en,cn,year],j)=>{
-  const b=document.createElement('button'),pic=new Image(),title=document.createElement('span'),date=document.createElement('small');
-  pic.src=plateImages[key];pic.alt='';title.textContent=say(en,cn||en);date.textContent=year;
-  b.append(pic,title,date);b.onclick=()=>sketch.start(4+j);root.append(b)
- })
+ if(!$('works').children.length)hall.build();
+ label('edition',say('Glass study    /    11','玻璃习作    /    11'));
+ $('cover').setAttribute('aria-label',say('Still Warm · Gallery','余温 · 作品廊'));
+ $('cover').setAttribute('aria-roledescription',say('carousel','轮播'));
+ btn('arrange',say('Free composer','自由创作'));
+ btn('openProject',say('Open study','打开习作'));
+ btn('makeWork',say('Sketch & blow','画稿与吹制'));
+ btn('lookGlass',say('View in glass','玻璃预览'));
+ label('startBell',say('Polish a Bell','抛光钟罩'));
+ info('backWork',say('Previous artwork','上一件作品'));
+ info('nextWork',say('Next artwork','下一件作品'));
+ Array.from($('works').children).forEach((b,i)=>{
+  const [,en,cn,year]=Plates[hang[i][0]];
+  info(b.id,(i+1)+' / '+hang.length+' · '+say(en,cn||en)+' · '+year)
+ });
+ hall.caption();if(intro)hall.snap()
 }
+
+// The same pieces, outlines and colours travel from paper to the hot shop.
 function washSeated(g,a){
  if(a.stem){
   const {s}=a.it,x=a.cx+a.r*coldShift(s,0,s.spin%tau),d=a.flip?-1:1;
@@ -84567,6 +84933,7 @@ const sketch={
   collection.menu='paper';this.open()
  },
  open(){
+  hall.direct=false;
   if(stage()==='window'&&collection.menu!=='paper')studioStudy.rememberAngle();
   studioStudy.leave();drop();auto=false;snd.mute(true);collection.menu='paper';collection.tool='move';collection.lifted=0;collection.solo=false;
   this.drag=null;this.pen=collection.parts.length?'':'new';$('book').hidden=false;
@@ -84577,7 +84944,7 @@ const sketch={
   $('book').hidden=true;document.body.classList.remove('drawing');collection.menu='';this.drag=null;drop();audioGate()
  },
  home(){
-  if(!this.active)studioStudy.rememberAngle();collection.stash();studioStudy.leave();this.hide();intro=true;changed();localise();audioGate()
+  if(!this.active)studioStudy.rememberAngle();collection.stash();studioStudy.leave();this.hide();intro=true;hall.direct=false;changed();localise();audioGate();$('works').children[hall.current].focus({preventScroll:true})
  },
  preview(){
   if(!collection.parts.length)return;
